@@ -5,13 +5,15 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
-\usepackage{hyperref}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{float}
 \usepackage{placeins}
+\usepackage{pdflscape}
 \usepackage{natbib}
 \usepackage[margin=1in]{geometry}
 \usepackage{epigraph}
+\usepackage{hyperref}
 \setlength\epigraphwidth{.8\textwidth}
 
 \title{Asynchronous Barter, Periodic Reconciliation: Evidence for a \\
@@ -38,11 +40,11 @@ spontaneity, with which life seeks and takes on its forms in an accord perfectly
 responsive to its needs. It seems ever as though the life and the form were absolutely
 one and inseparable, so adequate is the sense of fulfilment.
 
-Whether it be the sweeping eagle in his flight, or the open appleblossom, the
+Whether it be the sweeping eagle in his flight, or the open apple-blossom, the
 toiling work-horse, the blithe swan, the branching oak, the winding stream at its
 base, the drifting clouds, over all the coursing sun, \textit{---form ever follows function---},
 and this is the law. Where function does not change, form does not change. The
-granite rocks, the everbrooding hills, remain for ages; the lightning lives, comes
+granite rocks, the ever-brooding hills, remain for ages; the lightning lives, comes
 into shape, and dies, in a twinkling.
 
 It is the pervading law of all things organic and inorganic, of all things physical
@@ -68,7 +70,7 @@ institutional design of visual confirmation bundles. (3) \textbf{Archaeological}
 seal evolution, contextual distributions, and warehouse logistics support the operational
 requirements of long-distance asynchronous exchange. (4) \textbf{Architectural}:
 Mohenjo-daro's halls, bath, warehouses, and cart-compatible gridiron are consistent with
-infrastructure for commerce and coordination.
+infrastructure for trade and coordination.
 
 Taken together, these findings are consistent with AP2PBS and ULC as models of how
 independent participants could standardize authentication, exchange value asynchronously,
@@ -84,7 +86,7 @@ architectural patterns are compatible with this decentralized commercial model.
 
 The Harappan Civilization (also known as the Indus Valley Civilization) flourished
 across a vast region of South Asia from approximately 2600 to 1900 BCE, spanning
-over a million square kilometers across diverse ecological zones. The civilization
+over a million square kilometres across diverse ecological zones. The civilization
 is renowned for its remarkable standardization: gridiron-planned cities, uniform
 brick ratios, calibrated weights, and coordinated drainage systems. Yet the
 archaeological record yields no palaces, no royal tombs, no temples, no monumental
@@ -113,7 +115,7 @@ tablets?
 
 Additional puzzles compound this enigma. Monumental structures at Mohenjo-daro---the
 Great Hall, Pillared Hall, and Great Bath---lack parallels to temples, palaces, or
-administrative centers known from other civilizations. Their function remains unclear.
+administrative centres known from other civilizations. Their function remains unclear.
 The most common seal motif is the unicorn, a wholly invented animal with no natural
 prototype, appearing suddenly and dominating approximately 60\% of mature seals and
 then disappearing as suddenly after the Mature Harappan period. The
@@ -124,11 +126,11 @@ increase in regional and long distance trade." He also notes that during the
 Mature Harappan period ox carts were used in Harappan streets, where major streets
 allowed two-way traffic while narrow gates were used at city gates, and that
 "this feature appears to be distinct of Indus cities and has not been documented
-in early urban centers of Mesopotamia or Egypt". Material culture evidence
-shows toy carts and boats increase precisely when urban planning transitions from
-organic to gridded layouts. Why would a logistics innovation (the cart) correlate
-with urbanization? These patterns suggest an underlying organizing principle distinct
-from state administrative models.
+in early urban centres of Mesopotamia or Egypt". \citet{kenoyer2004wheeled} documents
+that material culture evidence shows toy carts and boats increase precisely when urban
+planning transitions from organic to gridded layouts. Why would a logistics innovation
+(the cart) correlate with urbanization? These patterns suggest an underlying organizing
+principle distinct from state administrative models.
 
 This paper investigates whether quantitative analysis of seal distributions and
 archaeological evidence can clarify these puzzles. We employ network science,
@@ -138,8 +140,8 @@ rather than reflecting primarily priest-, ruler-, or king-based administrative
 models proposed in earlier interpretations.
 
 Throughout this paper, the term ``guild'' is used heuristically to denote a
-recurring commercial affiliation or trading entity represented within the
-seal system. Given the archaeological contexts of seals and sealings—including
+recurring commercial affiliation or trading house or commercial entity represented
+within the seal system. Given the archaeological contexts of seals and sealings—including
 workshops, gateways, storage areas, jars, and packages—the term is used simply
 as a convenient label for economically meaningful groups participating in exchange
 networks.
@@ -174,7 +176,7 @@ craft workshops (production control), and storage/warehouse systems (access cont
 Sealings appear ``attached to storage containers and warehouse locking systems,'' 
 often alongside ``standardized Indus weights.'' \citet{frenez2024} documents 93 sealings 
 from Lothal's warehouse excavation, with dense clusters reaching 70 sealings in a 
-single square meter, confirming that seals authenticated goods in exchange contexts.
+cluster, confirming that seals authenticated goods in exchange contexts.
 
 Third, seal distributions and attribute patterns reflect the underlying structure 
 of the commercial network, not random artisanal variation or ceremonial convention. 
@@ -187,17 +189,17 @@ was local, then regional and finally pan-Harappan.
 
 Even though trade is considered diagnostic for Harappan civilization, how it was
 organized remains under-theorized. We assume that there must have been a method
-by which the USS functioned as a trade and logistics system for inter-regional trade.
-It enabled merchants to ship goods securely across geographically dispersed, 
-linguistically diverse networks, where packages could be verified at origin and 
-claimed reliably at destination by trading partners with perhaps no shared language
-or literacy. This contrasts with religious, administrative, socio-political or
-ceremonial seal functions.
+by which the USS (Unicorn Seal System) functioned as a trade and logistics system
+for inter-regional trade.  It enabled merchants to ship goods securely across
+geographically dispersed, linguistically diverse networks, where packages could be
+verified at origin and claimed reliably at destination by trading partners with
+perhaps no shared language or literacy. This contrasts with religious,
+administrative, socio-political or ceremonial seal functions.
 
 
 \subsection{Network Externalities}
 
-The standardization patterns documented in this study suggest that the Sindhu
+The standardization patterns documented in this study suggest that the Indus
 template---the gridiron-planned urban infrastructure, bathing and drainage systems,
 standardized brick ratios, and calibrated weights system---and the unicorn
 seal system exhibit classic network externalities, where the value of adopting
@@ -207,7 +209,7 @@ weights and measures, defection became individually irrational regardless of
 whether any central authority enforced compliance; the standard sustained
 itself through switching costs and lock-in. Our proposed unicorn seal system
 exhibits a complementary but distinct dynamic: the seal functions as a two-layer
-signaling system, where the iconographic layer provides cross-linguistic routing
+signalling system, where the iconographic layer provides cross-linguistic routing
 cues across what was likely a multilingual trade zone, while the script layer
 encodes transaction-level markers between commercial principals. This composite
 function---simultaneously a network recognition token and a compressed transaction
@@ -312,16 +314,17 @@ and varies by attribute.
 
 We use the seal corpus catalogued by \citet{ameri2013regional}, which records
 stamp seals from six sites: Mohenjo-daro, Harappa, Chanhu-daro, Lothal,
-Kalibangan, and Banawali.  The corpus holds $N = 1{,}048$ motif-classified
-seals in $n = 23$ iconographic motif classes.
+Kalibangan, and Banawali.  
 
 The distribution is highly skewed. The Unicorn alone accounts for $800$
 seals ($\approx 76.3\%$); the other $22$ animal, human, and composite
 motifs share the remaining $23.7\%$, most with single-digit counts.
-We fit a power law ($\mathcal{P}(x) \propto x^{-\alpha}$) to the per-motif
-totals by maximum likelihood, with $x_{\min}$ chosen by minimizing the
-Kolmogorov--Smirnov (KS) distance \citep{clauset2009power,alstott2014powerlaw}.
-Goodness of fit is assessed by a 2{,}500-draw parametric bootstrap. Results
+We fit a power law  to the per-motif totals by maximum likelihood, with 
+$x_{\min}$  chosen by minimizing the Kolmogorov--Smirnov (KS) distance
+\citep{clauset2009power,alstott2014powerlaw}.
+Goodness of fit is assessed by a 2{,}500-draw parametric bootstrap with
+seed 25061946, sampling from the fitted tail and refitting with fixed
+$x_{\min}$. Results
 appear in Tables~\ref{tab:powerlaw_stats} and
 \ref{tab:model_comparison} and Figure~\ref{fig:seal_power_law}.
 
@@ -339,14 +342,14 @@ $\alpha$ & 1.7988 ($\pm 0.1883$) \\
 $x_{\text{min}}$ & 4 \\
 Motif types with $x \ge x_{\text{min}}$ & 18 \\
 KS distance $D$ & 0.0678 \\
-Goodness-of-fit $p$-value & 0.9584 \\
+Goodness-of-fit $p$-value & 0.9572 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[htbp]
 \centering
-\caption{Power law versus alternative distributions (loglikelihood ratio $R$; $R>0$ favors the power law), and the exponential goodness-of-fit bootstrap.}
+\caption{Power law versus alternative distributions (loglikelihood ratio $R$; $R>0$ favours the power law), and the exponential goodness-of-fit bootstrap.}
 \label{tab:model_comparison}
 \begin{tabular}{lrr}
 \toprule
@@ -370,7 +373,7 @@ Truncated power law & $-0.0190$ & 0.8455 \\
 
 The fitted exponent $\alpha \approx 1.80$ ($1.5 < \alpha < 2.0$) lies in the
 heavy-tailed, scale-free range. The power law is a plausible fit
-($p = 0.958$) and decisively beats the exponential (Table~\ref{tab:model_comparison}),
+($p = 0.957$) and decisively beats the exponential (Table~\ref{tab:model_comparison}),
 which the exponential's own bootstrap also rejects ($p < 0.0004$). It cannot
 be distinguished from the lognormal or truncated power law, as expected for
 so small a sample.
@@ -379,20 +382,16 @@ In the Bianconi--Barab{\'a}si fitness model \cite{bianconi2001competition}, a no
 whose intrinsic fitness far exceeds its competitors captures a macroscopic share
 of all links. The Unicorn's share of over $76\%$ of seals, across geographically
 disparate sites, is consistent with a single, highly fit standard outcompeting
-regional alternatives.
-
-Several caveats apply. Seal counts are subject to recovery and preservation
-bias. Finally, small-type distributions in material culture can arise from
-neutral drift \cite{bentley2004random}, but a single type holding a $76\%$ share
-against 22 competitors deviates strongly from neutral expectation, pointing
-to selection-driven, winner-take-all dynamics.
+regional alternatives. This is consistent with a winner-take-all outcome,
+potentially analogous to Bianconi--Barab{\'a}si condensation, but not a test of that
+mechanism.
 
 \section{Unicorn Seal System: Statistical Analysis}
 \label{sec:unicorn_stats}
 
 \subsection{Data}
 
-We analyze published typological data from a sample of 500 unicorn seals across
+We analyse published typological data from a sample of 500 unicorn seals across
 19 archaeological sites, drawn from the comprehensive dissertation by
 \citet{jamison2017}.  In a comprehensive diachronic study, \citet{jamison2017}
 catalogued extensive stylistic variation in unicorn seals, decomposing the
@@ -468,7 +467,7 @@ Table~\ref{tab:all_attributes} presents power law analysis results for all 11 se
 \begin{table}[H]
 \centering
 \caption{Power law parameters for all 11 seal attributes. Attributes are ranked by exponent $\alpha$ (ascending). 
-All goodness-of-fit tests performed using 2500 bootstrap iterations. 
+All goodness-of-fit tests performed using 2500 bootstrap iterations (seed = 25061946).
 $n_{\text{types}}$ = number of unique type classifications; 
 $n_{\text{seals}}$ = count of seals with valid data for that attribute; 
 $\alpha$ = power law exponent; 
@@ -480,17 +479,17 @@ $p$-value = bootstrap goodness-of-fit $p$-value.}
 \toprule
 Attribute & Types & Seals & $\alpha$ & $x_{\min}$ & $D$ & $p$-value & GoF \\
 \midrule
-Leg & 18 & 449 & 1.4175 & 1.0 & 0.0714 & 0.8808 & Yes \\
-Tail & 25 & 351 & 1.6333 & 2.0 & 0.1125 & 0.5708 & Yes \\
-Horn & 5 & 443 & 1.6407 & 9.0 & 0.1623 & 0.9028 & Yes \\
-Halter & 55 & 470 & 1.7537 & 2.0 & 0.0801 & 0.7452 & Yes \\
-Pizzle & 20 & 436 & 1.7606 & 5.0 & 0.1287 & 0.5200 & Yes \\
-Head & 39 & 431 & 1.8454 & 4.0 & 0.1016 & 0.5040 & Yes \\
-Stand & 139 & 413 & 2.3591 & 3.0 & 0.0514 & 0.9764 & Yes \\
-Ear & 52 & 438 & 2.4210 & 7.0 & 0.1035 & 0.4064 & Yes \\
-Neck & 72 & 458 & 2.5234 & 7.0 & 0.0925 & 0.4700 & Yes \\
-Eye & 44 & 417 & 2.9340 & 13.0 & 0.1589 & 0.0372 & No \\
-Hoof & 38 & 442 & 2.9396 & 13.0 & 0.0655 & 0.8936 & Yes \\
+Leg & 18 & 449 & 1.4175 & 1.0 & 0.0714 & 0.8932 & Yes \\
+Tail & 25 & 351 & 1.6333 & 2.0 & 0.1125 & 0.5748 & Yes \\
+Horn & 5 & 443 & 1.6407 & 9.0 & 0.1623 & 0.8924 & Yes \\
+Halter & 55 & 470 & 1.7537 & 2.0 & 0.0801 & 0.7316 & Yes \\
+Pizzle & 20 & 436 & 1.7606 & 5.0 & 0.1287 & 0.5400 & Yes \\
+Head & 39 & 431 & 1.8454 & 4.0 & 0.1016 & 0.5300 & Yes \\
+Stand & 139 & 413 & 2.3591 & 3.0 & 0.0514 & 0.9736 & Yes \\
+Ear & 52 & 438 & 2.4210 & 7.0 & 0.1035 & 0.3796 & Yes \\
+Neck & 72 & 458 & 2.5234 & 7.0 & 0.0925 & 0.4708 & Yes \\
+Eye & 44 & 417 & 2.9340 & 13.0 & 0.1589 & 0.0392 & No \\
+Hoof & 38 & 442 & 2.9396 & 13.0 & 0.0655 & 0.8860 & Yes \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -504,7 +503,7 @@ distributions consistent with power-law or lognormal form, but their type counts
 are too few to separate the two. This is a limit of the data, not a
 finding of uniformity.
 
-The critical observation is not distributional form per se but the magnitude
+The critical observation is not distributional form per-se but the magnitude
 asymmetry. The offering stand, spatially separate from the unicorn on the seal
 surface and not anatomically constrained by the logic of depicting a bovine,
 generates 139 distinct types against a unicorn-attribute baseline clustering in
@@ -532,14 +531,16 @@ and it drifts to its canonical form.
 
 
 \textbf{Preferential Attachment (BA mechanism, $\alpha > 2$,
-\citet{barabasi1999emergence}):} Three anatomical attributes exhibit
+\citet{barabasi1999emergence}):} Three anatomical attributes clearly exhibit
 exponents above the BHS range, consistent with preferential attachment
 dynamics: Ear ($\alpha = 2.421$), Neck ($\alpha = 2.523$), and Hoof
-($\alpha = 2.940$). All three pass goodness-of-fit tests (all $p > 0.40$).
-Attribute correlation analysis in the following section explores whether
-these high exponents reflect intentional bundling with stand identity.
+($\alpha = 2.940$). All three pass goodness-of-fit tests (all $p > 0.37$).
+This indicates that these specific attributes were not produced by neutral
+copying and had some institutional pressure operating on how they were
+depicted. Attribute correlation analysis in the following section explores
+whether these high exponents reflect intentional bundling with stand identity.
 
-\textbf{Attributes Excluded from Analysis:} Eye ($\alpha = 2.93$, $p = 0.0372$)
+\textbf{Attributes Excluded from Analysis:} Eye ($\alpha = 2.93$, $p = 0.0392$)
 failed the goodness-of-fit test (p < 0.05), indicating its distribution does not
 follow a power law. Horn was flagged earlier for methodological instability (5
 types with estimated $x_{\min} = 9.0$). Both are excluded from further
@@ -550,7 +551,7 @@ interpretation.
 
 The offering stand is the most salient seal element that is spatially distinct
 from the unicorn motif, and it dominates all other attributes in type diversity
-(139 types) and in goodness-of-fit ($p = 0.9764$, the highest of the 11
+(139 types) and in goodness-of-fit ($p = 0.9736$, the highest of the 11
 attributes). Its exponent, $\alpha = 2.36$, lies in the preferential-attachment
 range \citep{barabasi1999emergence}. Where nodes carry heterogeneous
 fitness, as commercial guilds do in reputation, commodity specialization and
@@ -563,33 +564,33 @@ smaller or more specialised actors who link to the dominant hubs.
 
 The bootstrap goodness-of-fit test passes the standard acceptance threshold
 ($p > 0.1$) of \citet{clauset2009power}, supporting power law as a plausible
-generative model for the per-type distribution. The same test rejects the
-exponential ($p_{\text{GoF}} < 0.001$, 0/2500). The lower bound $x_{\min} = 3.0$
-leaves $n_{\text{tail}} = 46$ types in the power law regime, so
-$\alpha = 2.3591$ is a preliminary estimate; the evidence rests on the
-goodness-of-fit together with the linear log-log trend in
-Figure~\ref{fig:appendix71}.
+generative model for the per-type distribution. The separate exponential
+bootstrap reports $D=0.3478$ and $p_{\text{GoF}}=0.0008$ (2/2500) at
+$x_{\min}=3.0$.  The lower bound $x_{\min} = 3.0$ leaves $n_{\text{tail}} = 46$
+types in the power law regime, so $\alpha = 2.3591$ is a preliminary estimate as
+is expected for sparse archaeological samples; the evidence rests on  the
+goodness-of-fit together with the linear log-log trend in Figure~\ref{fig:appendix71}.
 
 Table~\ref{tab:appendix_compare} summarizes likelihood ratio tests against four
-alternative distributions. No alternative rules out the power law (minimum
-$p = 0.108$, truncated power law), and it is favored over the exponential
-($R = 1.25$, $p = 0.66$), though less decisively than for binned data because of
+alternative distributions. No alternative significantly outperforms the power law
+(minimum $p = 0.108$, truncated power law), and the likelihood ratio favours it
+over the exponential ($R = 1.4265$, $p = 0.5978$), though not significantly,
+and less decisively than for binned data because of
 the smaller tail sample.
 
 \begin{table}[H]
 \centering
 \caption{Distribution tests for offering stand data using complete Appendix 7.1 dataset.
-First row shows exponential goodness-of-fit bootstrap test (rules out exponential).
-Remaining rows show log-likelihood ratio tests: positive $R$ favors power law; negative $R$ favors alternative.}
+Positive $R$ favours power law; negative $R$ favours alternative.}
 \label{tab:appendix_compare}
 \begin{tabular}{@{}lrrl@{}}
 \toprule
 Test & $R$ & $p$ & Interpretation \\
 \midrule
-Exponential (GoF bootstrap) & — & $<0.001$ & \textbf{Exponential rejected} \\
+Exponential (GoF bootstrap) & — & 0.0008 & Exponential rejected \\
 \midrule
 Lognormal (vs PL) & $-0.90$ & 0.340 & No significant difference \\
-Exponential (vs PL) & 1.25 & 0.657 & Power law favored, not significant \\
+Exponential (vs PL) & 1.4265 & 0.5978 & Power law favoured, not significant \\
 Stretched exponential (vs PL) & $-1.07$ & 0.319 & No significant difference \\
 Truncated power law (vs PL) & $-1.29$ & 0.108 & No significant difference \\
 \bottomrule
@@ -617,11 +618,11 @@ seals with missing values for the relevant attribute, the effective sample size
 varies across rows.
 
 Table~\ref{tab:global_correlations} summarizes results for all 10 anatomical
-attributes, with valid $n$ ranging from 379 to 407. Eight of ten attributes show
+attributes, with valid $n$ ranging from 309 to 407. Eight of ten attributes show
 significant stand-dependent variation ($V = 0.30$--$0.48$), which is
 strong for hand-carved, partly worn archaeological material. Leg and Halter
 show the strongest associations ($V \approx 0.43$--$0.48$). Eye ($V = 0.22$,
-$p = 0.066$) and Horn ($V = 0.29$, $p = 0.054$) do not reach corrected significance.
+$p = 0.0664$) and Horn ($V = 0.29$, $p = 0.0624$) do not reach corrected significance.
 Horn has only five types and is nearly constant across seals, so it carries
 little stand information; it is better read as a diagnostic feature of the Unicorn
 itself than as part of a stand-specific bundle.
@@ -629,26 +630,27 @@ itself than as part of a stand-specific bundle.
 \begin{table}[H]
 \centering
 \caption{Global stand-attribute correlations using pairwise deletion.
-$V$ = Cram{\'e}r's V (bias-corrected Bergsma-Wicher); $p_{\text{perm}}$ = permutation test p-value (5000 iterations);
+$V$ = Cram{\'e}r's V (bias-corrected Bergsma-Wicher); $p_{\text{perm}}$ = permutation test p-value (5000 iterations, seed 25061946).
+The entry 0/5000 indicates that no shuffled statistic was at least as large as observed; it does not imply a true p-value of zero.
 $\alpha = 0.005$ with 10 attributes (Bonferroni correction).
 Sample size varies by row because seals with `n/a' or `blank' entries are excluded only for the affected attribute.
 Attributes ranked by $V$ (strongest associations first).
-Status: \ding{51} = significant at corrected $\alpha$; \faExclamationTriangle{} = weak (one test only).}
+Status: \ding{51} = both chi-square and permutation tests significant at corrected $\alpha$; \faExclamationTriangle{} = weak (one test only).}
 \label{tab:global_correlations}
 \begin{tabular}{@{}lcccl@{}}
 \toprule
 Attribute & $n$ & $V$ & $p_{\text{perm}}$ & Status \\
 \midrule
-LEG & 402 & 0.484 & $<0.001$ & \ding{51} \\
-HALTER & 407 & 0.431 & $<0.001$ & \ding{51} \\
+LEG & 402 & 0.484 & 0.0002 & \ding{51} \\
+HALTER & 407 & 0.431 & 0/5000 & \ding{51} \\
 PIZZLE & 383 & 0.365 & 0.001 & \ding{51} \\
-TAIL & 309 & 0.340 & 0.0038 & \ding{51} \\
-HOOF & 393 & 0.337 & 0.0004 & \ding{51} \\
-HEAD & 388 & 0.330 & 0.0008 & \ding{51} \\
-EAR & 386 & 0.307 & 0.0002 & \ding{51} \\
-NECK & 401 & 0.303 & 0.0008 & \ding{51} \\
-HORN & 389 & 0.294 & 0.0538 & \faExclamationTriangle{} \\
-EYE & 379 & 0.221 & 0.0656 & \faExclamationTriangle{} \\
+TAIL & 309 & 0.340 & 0.0040 & \ding{51} \\
+HOOF & 393 & 0.337 & 0.0002 & \ding{51} \\
+HEAD & 388 & 0.330 & 0.0014 & \ding{51} \\
+EAR & 386 & 0.307 & 0/5000 & \ding{51} \\
+NECK & 401 & 0.303 & 0.0006 & \ding{51} \\
+HORN & 389 & 0.294 & 0.0624 & \faExclamationTriangle{} \\
+EYE & 379 & 0.221 & 0.0664 & \faExclamationTriangle{} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -657,8 +659,8 @@ EYE & 379 & 0.221 & 0.0656 & \faExclamationTriangle{} \\
 \label{subsubsec:cross_site}
 
 A pooled association can arise from local carving tradition alone: if carvers at
-one site favor certain stand--attribute combinations and carvers at another site
-favor different ones, stand and attribute will correlate in the pooled data without
+one site favour certain stand--attribute combinations and carvers at another site
+favour different ones, stand and attribute will correlate in the pooled data without
 any shared convention. The decisive test is whether the \emph{same stand} carries
 the \emph{same attribute value} at \emph{different sites}.
 
@@ -716,7 +718,7 @@ inference rests on the trade context and the model developed later.
 
 \subsubsection{Tier-Specific Attribute Hierarchy}
 
-We next analyze attribute-stand associations across three practical commercial
+We next analyse attribute-stand associations across three practical commercial
 tiers: the top 5, 10, and 15 offering stand types. At each tier we compute
 Cram{\'e}r's V between each attribute and the stand types present at that tier,
 asking whether the association persists as the market widens. Here again, $n$ varies by attribute
@@ -725,7 +727,7 @@ and then exclude `n/a' or `blank' values pairwise for each anatomical field.
 
 \textbf{Methodological note:} The top-tier stands are predominantly
 multi-site operations. Stands \#16, \#32, \#44, \#1, and \#30 each appear
-across 3--5 archaeological sites spanning 1000+ kilometers, and pooled V
+across 3--5 archaeological sites spanning 1000+ kilometres, and pooled V
 alone cannot separate a shared convention from local workshop tradition (see the
 cross-site test above). Because both $n$ and the number of
 stand types change from tier to tier, V values are not strictly comparable across
@@ -767,7 +769,8 @@ TAIL & 65 & 0.374 & 108 & 0.290 & 135 & 0.218 \\
 \end{table}
 
 The tiered pattern is descriptive. In the top five tier (stands with 23, 19, 16, 15
-and 14 seals, together 87 seals or about 21\% of the corpus), Neck ($V = 0.524$) and
+and 14 seals (stand types \#16, \#32, \#44, \#1, and \#30 respectively), together 
+are 87 seals or about 21\% of the corpus), Neck ($V = 0.524$) and
 Halter ($V = 0.492$) are the most strongly stand-linked attributes, with Hoof
 third ($V = 0.470$). Neck then weakens as the tier widens (0.354 in the top 15),
 and Hoof falls more sharply (0.296), whereas Halter stays comparatively stable
@@ -797,47 +800,51 @@ chronology, we assigned each seal in Appendix 7.1 a period using Tables 9.3, 9.5
 and 9.6 of \citet{jamison2017} (merged file \texttt{appendix7.1.diachronic.txt}).
 Most seals were recovered before modern stratigraphic controls, so
 \citet{jamison2017} assigned periods by comparing seal and inscription carving
-styles with stratigraphically controlled HARP material from Harappa, the most
-reliable dating currently available for the corpus. The bootstrap goodness-of-fit
-test uses 1000 iterations with random seed 42. For period 3A (3 stand types,
-4 seals), automatic $x_{\min}$ selection in \texttt{powerlaw} is unstable, so a
-fixed $x_{\min}=1$ is used.
+styles with strati-graphically controlled HARP material from Harappa, the most
+reliable dating currently available for the corpus. The analysis uses Python 3.7.7
+and \texttt{powerlaw} 1.5. The goodness-of-fit test uses 1000 synthetic samples
+from the fitted tail, refitted with fixed $x_{\min}$, with base random seed
+25061946 plus the sorted period index. For period 3A (3 stand types, 4 seals),
+automatic $x_{\min}$ selection is unstable, so a fixed $x_{\min}=1$ is used.
 
 \begin{table}[H]
 \centering
 \caption{Diachronic power law analysis of offering stand distributions by period.
 $D$ = Kolmogorov-Smirnov distance; $p$ = bootstrap goodness-of-fit $p$-value
-(1000 iterations, seed = 42). $^*$Period 3A has only 4 seals and is not
+(1000 iterations, base seed = 25061946). $^*$Period 3A has only 4 seals and is not
 informative.}
 \label{tab:diachronic_power_law}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
 Period & Stands & Seals & $\alpha$ & $D$ & $x_{\min}$ & $p$-value \\
 \midrule
-3A (2600--2450 BCE)$^*$ & 3 & 4 & 2.6898 & 0.1163 & 1.0 & 0.5250 \\
-3B (2450--2200 BCE) & 27 & 45 & 2.2649 & 0.1333 & 1.0 & 0.0160 \\
-3C (2200--1900 BCE) & 42 & 93 & 2.0906 & 0.0665 & 1.0 & 0.2140 \\
+3A (2600--2450 BCE)$^*$ & 3 & 4 & 2.0820 & 0.0314 & 1.0 & 0.8550 \\
+3B (2450--2200 BCE) & 27 & 45 & 3.1241 & 0.0266 & 2.0 & 0.9900 \\
+3C (2200--1900 BCE) & 42 & 93 & 2.3253 & 0.0871 & 2.0 & 0.6710 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Estimated exponents exceed 2 in all three periods, but goodness-of-fit is uneven
+Estimated exponents exceed 2 in all three periods
 (Table~\ref{tab:diachronic_power_law}, Figure~\ref{fig:diachronic_power_law}).
-Period 3C is compatible with a power law ($p = 0.214$), period 3B fails the
-bootstrap test ($p = 0.016$), and 3A is uninformative. The diachronic samples are
-small, so these results are suggestive and additional stratified seals would allow
-a sharper test of when power-law structure emerged. Stand diversity rises from 3 to
-27 to 42 types across the periods, which is consistent with expanding trade
-networks and growing commercial specialization, and the heavy-tailed form
+The fixed-cutoff bootstrap does not reject the fitted power law for 3B
+($p = 0.990$) or 3C ($p = 0.671$); 3A is uninformative. In 3B and 3C the
+fits cover only the 12 of 27 and 18 of 42 stand types, respectively, with
+frequencies at or above $x_{\min}=2$. These p-values do not establish that a
+power law is the correct model but are consistent with it. The archaeological
+diachronic samples are small, so these results are suggestive and additional
+seals would allow a sharper test of power-law structure. Stand diversity rises
+from 3 to 27 to 42 types across the periods, which is consistent with expanding
+trade networks and growing stand type specialization, and the heavy-tailed form
 in the later phase suggests the stand system was not a late or ephemeral feature.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{diachronic_power_law_plot.png}
     \caption{Diachronic rank-frequency distributions of offering stands across the
-    three Harappan periods. The later phase is the most compatible with a
-    heavy-tailed distribution; the earlier phases are limited by sparse data or
-    weaker goodness-of-fit.}
+    three Harappan periods. Lines are illustrative slope guides based on the
+    fitted exponents, anchored at the highest frequency and extrapolated across
+    ranks.}
     \label{fig:diachronic_power_law}
 \end{figure}
 
@@ -862,16 +869,17 @@ Stand variety (types) & 3 & 27 (+800\%) & 42 (+56\%) \\
 \end{center}
 \medskip
 
-The trajectory has the shape of an S-curve: a lag phase in 3A, rapid expansion
-in 3B, and slower growth in 3C. This is consistent with network-adoption dynamics
-in which new participants joined a standard whose value rose with its use
-(preferential attachment), and with a slowing of new stand types in 3C as the
-roster of commercial identities was largely covered, while seal production
-continued to grow. We treat this as a suggestive heuristic and not a fitted model.
-Three points cannot support a logistic regression, the counts come from a sample
-of dated seals and not from the whole system, and a larger 3C sample can by itself
-produce more stand types. More dated seals are needed to tell a robust growth
-curve from a sparse-sample artifact.
+The trajectory has the shape of a technology adoption S-curve as described by
+\citet{katz1985network}: a lag phase in 3A, rapid expansion in 3B, and slower
+growth in 3C. This is consistent with network-adoption dynamics in which new
+participants joined a standard whose value rose with its use (preferential
+attachment), and with a slowing of new stand types in 3C as the roster of stand
+type identities was largely covered, while seal production continued to grow. We
+treat this as a suggestive heuristic and not a fitted model. Three points cannot
+support a logistic regression, the counts come from a sample of dated seals and
+not from the whole system, and a larger 3C sample can by itself produce more stand
+types. More dated seals are needed to tell a robust growth curve from a
+sparse-sample artifact.
 
 \section{Site Distribution: Statistical Analysis}
 \label{sec:site_stats}
@@ -887,7 +895,7 @@ Table~\ref{tab:sites} shows the distribution of analyzed unicorn seals across th
 \label{tab:sites}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Site & Seals analyzed & Number of seals published & Number of intact seals \\
+Site & Seals analysed & Number of seals published & Number of intact seals \\
 \midrule
 Harappa       & 193 & 312 & 110 \\
 Mohenjo-daro  & 191 & 832 & 408 \\
@@ -939,7 +947,7 @@ distributions.
 \begin{table}[h]
 \centering
 \caption{Distribution comparison tests for site seal counts.
-Positive $R$ favors power law; negative $R$ favors the alternative.}
+Positive $R$ favours power law; negative $R$ favours the alternative.}
 \label{tab:site_compare}
 \begin{tabular}{@{}lrrl@{}}
 \toprule
@@ -957,13 +965,13 @@ Truncated power law & $-0.61$ & 0.271 & No significant difference \\
     \centering
     \includegraphics[width=\textwidth]{sites.png}
     \caption{Log-log rank-frequency plot of seal counts by archaeological site.
-    (a)~All 19 sites. (b)~Sites labeled with names and seal counts. Harappa and
+    (a)~All 19 sites. (b)~Sites labelled with names and seal counts. Harappa and
     Mohenjo-daro emerge as clear hub sites.}
     \label{fig:sites}
 \end{figure}
 
 The two most extensively excavated sites---Harappa (193 seals) and Mohenjo-daro
-(191 seals)---together account for 76.8\% of analyzed seals from only 10.5\% of sites.
+(191 seals)---together account for 76.8\% of analysed seals from only 10.5\% of sites.
 This concentration may partly reflect excavation history; sites such as Rakhigarhi,
 potentially the largest Harappan settlement by area, could alter the distribution as
 new seal data are published. The lower exponent ($\alpha \approx 1.55$)
@@ -984,8 +992,7 @@ Of the 139 stand types, 64\% are recorded at one site and 36\% at two or more.
 Stands \#25 and \#32 each occur at five geographically dispersed sites, while
 Harappa and Mohenjo-daro share the greatest overlap in stand types
 (Figure~\ref{fig:site_overlap_chord}). These distributions indicate unequal
-geographic reach among stand types, although they cannot by themselves establish
-branch offices or direct trading relationships.
+geographic reach among stand types.
 
 \begin{figure}[H]
     \centering
@@ -1000,8 +1007,8 @@ branch offices or direct trading relationships.
 
 The geographic distribution of singleton stands---stand types appearing at
 only a single site---reveals a complementary pattern that illuminates the
-structure of Harappan commerce. Figure~\ref{fig:singleton_distribution} maps the
-spatial distribution of these 50+ unique stand types, showing that singleton
+structure of Harappan trade network glyptic art. Figure~\ref{fig:singleton_distribution}
+maps the spatial distribution of these 50+ unique stand types, showing that singleton
 stands are not concentrated at a single hub but instead are distributed across
 the entire geographic network, including peripheral and satellite sites.
 
@@ -1016,10 +1023,13 @@ the network rather than concentrated at hub locations.}
 
 \section{Archaeological grounding of the statistical analysis}
 
-The seal system of the Indus civilization evolved over nearly a thousand years as
-increasing trade generated problems related to scaling in long-distance commerce.
-This evolution was not just decorative drift---it was iterative engineering that
-extended the reach and reliability of trade networks across unprecedented distances.
+Over nearly a thousand years, the Indus seal system evolved as expanding commerce
+created new challenges for managing long-distance trade. Rather than simple stylistic
+drift, these changes were iterative engineering solutions that made trade networks more
+reliable across vast distances. While basic geometric designs worked for early exchange,
+we argue that the later shift to formal, standardized iconography—featuring the Unicorn
+motif alongside distinct variations in script and offering stands—was the breakthrough
+that allowed merchants to capture and regulate the bulk of the Harappan trade network.
 
 \subsection{Seal Evolution as Trade Scaling Solution}
 
@@ -1054,7 +1064,7 @@ interactions.
 
 Additionally, seals and sealings were small and portable---ideal for record
 keeping in pre-literate communities and easily carried. At this stage, perhaps
-the number of sealings at the receiving end could serve as a rudimentary record
+the number of sealings at each of the receiving end could serve as a rudimentary record
 of incoming goods between counterparties.  Parties could meet seasonally to
 reconcile records by simply matching the number of sealings each party held
 and settle accounts.
@@ -1117,7 +1127,7 @@ they reveal—we turn to detailed archaeological documentation of seal distribut
 contexts. Based on this evidence, we can propose a plausible operational architecture
 of the Indus commercial network.
 
-\subsubsection{No Anthroponyms and Toponyms}
+\subsubsection{No Anthroponym and Toponym}
 
 \citet{mukhopadhyay2023} establishes that Indus script inscriptions encode neither
 anthroponyms nor toponyms. Our statistical findings confirm this conclusion.
@@ -1157,7 +1167,7 @@ operational question: why would seals be preserved and reused, while sealings ap
 only rarely and must be reconstructed from accidental preservation?
 
 
-\citet{fuls2023catalog} cataloged Mound F at Harappa and documents a large
+\citet{fuls2023catalog} catalogued Mound F at Harappa and documents a large
 inventory: 173 square seals, 36 rectangular seals, 164 bas-relief tablets, and
 215 inscribed tablets. Kenoyer and Meadow interpret this as warehouse storage.
 Crucially, the Mound F cache contains no sealings—only the permanent tokens
@@ -1198,24 +1208,41 @@ implies an active trade relationship within a Barab{\'a}si-Albert (BA) or
 Bianconi--Barab{\'a}si (BB) network topology.
 
 \subsection{Claim \#1: Offering Stand as Commercial Entity Emblem}
+\label{claim:stand_identity}
 
-We argue that each unique offering stand type (139) is the emblem of a
-persistent group engaged in trade, an identifier that maintained relationships
-across sites and time within the USS. The key fact that it is visually seperate
-on the seal face, is the most diverse non-animal motif and it follows power-law
-distribution that conforms to a node in a trade network. Over the roughly
-700 years of the Mature Harappan period, the same stand types recur across sites,
-which points to persistent group identities rather than one-off artisanal choices. We
-read these groups as commercial entities because stands occur in trade contexts and
-because no competing religious or royal interpretation is visible in the record. Other
-group-level interpretations, such as kin or clan marks, could produce similar
+We argue that each unique offering stand type (139 types) is the emblem or icon of
+a persistent group engaged in trade, an identifier that maintained relationships
+across sites and time within the USS. The key fact that it is visually separate
+element on the seal face on a fairly constrained iconography, is the most diverse
+non-animal motif and it follows power-law distribution  that conforms to a node in a
+trade network, some of which were hub or apex commercial entities. Over the roughly
+700 years of the Mature Harappan period, the same stand types recur across sites, which
+points to persistent group identities rather than one-off artisanal choices. We read
+these groups as commercial entities because stands occur in trade contexts and because
+no competing religious or royal interpretation is visible in the archaeological record.
+Other group-level interpretations, such as kin or clan marks, could produce similar
 distributions, so this reading rests on the archaeological context rather than on
 the statistics.
 
+Furthermore, we propose that each unique offering-stand motif functioned as a physical
+address denoting a commercial entity's specific node within the trade network. In this
+framework, the seal’s glyptic art encoded both the identity of the trading house and its
+geographic location in a compact, portable format optimized for logistics—much like
+the merchant's marks of medieval guilds. Just as those marks were displayed above a
+guild-house door to be read as an immediate visual gestalt rather than a set of discrete
+elements, Indus seals served as recognizable institutional signifiers during the dispatch
+and receipt of goods. Consequently, a seal’s archaeological find-spot directly reflects
+that merchant's operational base within the broader network.
+
+Corroboration for this claim about the offering stand and iconography represents comes from
+\citet{mukhopadhyay2023} where it is said "it might have been applicable to seal/tablet
+iconographies".
+
 \subsection{Claim \#2: Unicorn Seal System as a Winning Standard or Technology}
+\label{claim:uss_standard}
 
 The predominance of the USS, together with its power-law form, suggests a seal-based
-standared or technology that came to prevail in the Mature phase of the Harappan
+standard or technology that came to prevail in the Mature phase of the Harappan
 civilization, in accordance with network-externality theory. The diachronic data are
 consistent with increasing participation by commercial entities within the USS (4, 45,
 and 93 seals across the three periods).  \citet{arthur1989competing} describe the
@@ -1224,40 +1251,42 @@ of potential adopters, insignificant events may by chance give one of them an in
 advantage in adoptions. This technology may then improve more than the others, so it
 may appeal to a wider proportion of potential adopters. It may therefore become
 further adopted and further improved.'' The USS is such a standard that was adopted
-by more and more of the commercial entities described in the previous claim.
+by more and more of the commercial entities.
 
 \subsection{Claim \#3: Commercial Entity Participation in Trade Contracts or Agreements}
+\label{claim:contracts}
 
 As described above, commercial entities participated in trade links connecting distant
 sites across the Harappan trade network. Each of these commercial entity participated in
 forming a link with another entity with top few of them becoming the hubs of the network
-in accordance with network theory.  We propose that a pair of such seals, one for each
-party, would serve as the record of an agreement or contract between them in the network.
-We infer this from network science as well as trade related context where seals are found.
-We cannot identify specific trading partners archaeologically, but the network science
-is consistent with the such a preferential linkage. The wide distribution of some
-top stand types across sites indicates the breadth of that entity's trading
-participation. Some stands appear at many dispersed sites, indicating extensive
+in accordance with network theory.  We propose that a pair of such seals in a link , one
+for each agreement, would serve as the record of an agreement or contract between them in
+the network. We infer this from network science as well as trade related context where seals
+are found. We cannot identify specific trading partners archaeologically, but the network
+science is consistent with the such a preferential linkage. The wide distribution of some
+top stand types across sites indicates the breadth of that entity's trading participation
+and agreements. Some stands appear at many dispersed sites, indicating extensive
 trading links; others appear at a single location, indicating limited reach or
 peripheral status.
 
 \subsection{Claim \#4: Coordinating Institutional Requirements}
+\label{claim:institution}
 
 The cross-site agreement between stands and attributes (Table~\ref{tab:cross_site})
 indicates a shared convention for pairing stand with animal features, maintained across
 hub cities and distant settlements. A convention of this kind suggests some form of
-coordination. The agreement is partial
-rather than uniform, so the evidence supports a shared standard with variation, not
-strict enforcement. Hub guilds may have developed the USS cooperatively as a trade
-and logistics innovation \citep{katz1985network}, since they had the resources to
-manufacture seals, administer the system, and enable smaller traders to
-participate. Singleton stands, found at only one site, plausibly lacked such
-resources, yet they carry the same convention; how they obtained properly made
-and validated seals is the coordination question. A trained, mobile workshop
-tradition could also produce this pattern, but given the trade context a
-coordinating institution is the more parsimonious explanation. This is the
-another hypothesis of the paper, and it is an inference from the statistics
-together with the archaeology, not a result of the statistics alone.
+coordination. The agreement is partial rather than uniform, so the evidence supports a
+shared standard with variation, not strict enforcement. Hub guilds may have developed
+the USS cooperatively as a trade and logistics innovation \citep{katz1985network}, since they
+had the resources to manufacture seals, administer the system, and enable smaller traders to
+participate. Singleton stands, found at only one site, plausibly lacked such resources, yet they
+carry the same convention; how they obtained properly made and validated seals is the
+coordination question. A trained, mobile workshop tradition could also produce this pattern,
+but given the trade associations a coordinating institution is the more parsimonious explanation.
+Further, \citet{jamison2017} says in his dissertation that the seal production was "regulated and
+controlled". That there was a coordinating institution is another claim of the paper, and it is an
+inference from the statistics together with the our interpretation of archaeology, not a result of
+the statistics alone.
 
 Such an institution or federation would need to:
 
@@ -1280,7 +1309,8 @@ below, is such an institution, and that its role helps explain the Unicorn's
 dominance in seal iconography. The following section examines whether the
 archaeological record preserves the operational traces such a system should leave.
 
-\subsection{Claim \#5: Scale-Free Signature and self organization}
+\subsection{Claim \#5: Scale-Free Signature and Self Organization}
+\label{claim:scale_free}
 
 A heavy-tailed, power-law-like signature appears at several levels of Harappan
 glyptic art: in the overall seal motif (Unicorn and others) distribution, within
@@ -1288,39 +1318,283 @@ the Unicorn Seal System itself with stand types, and in site-level counts. This 
 suggestive of self-organization as an organizing principle in the Harappan
 civilization that recurs at many levels of sealing technology.
 
+\subsection{Claim \#6: Hubs or Top Tier Trading houses}
+\label{claim:scale_hubs}
 
-\section{Seals, Tablets and Sealings: Asynchronous Barter System and Clearing Exchange}
+The same heavy tailed signature show the existence of hub or top tier trading
+houses. These cross-site hubs organized the proposed ULC institution by
+coordination via the process of self-organization.  Diachronic statistics
+show that top hubs were different in different periods. For example, in
+period 3B Stand \#16 is not the top guild but it is in period 3C.
 
-The Harappan trade network spanned more than a million square kilometers, the key
-challenge is one of logistics of a variety of packages type to be safely conveyed
-multi-modally as well as via multiple parties spanning diverse regions of the Indus
-area. We propose that the Harappan sealing system played a central role in
-coordinating this complex logistics as well as accounting within the trade network.
+Coordination amongst the top guilds could result in what
+\citet{vidale2018heterarchic} as the heterarchic powers that ruled Harappan
+cities. It is to be noted that the top guilds are different in each period. In a
+sense the heterarchic powers perhaps rotated through during the approximately
+700 years of urbanism as top guilds changed.
 
-The statistical patterns and archaeological contexts above motivate a
-hypothetical model organized around three coordination challenges:
-\begin{itemize}
-    \item \textbf{Routing across distance and language:} Long-distance exchange
-    could involve multiple transport modes and linguistic communities. We propose
-    that the USS's two-layer information system combined rapid visual
-    identification and routing with more detailed, specialist-readable information.
-    \item \textbf{Reconciliation over time:} Because shipments were asynchronous,
-    merchants needed to review which consignments had arrived, which remained
-    outstanding, and how obligations balanced. Recurring meetings on an agreed
-    schedule could provide a time and place for reconciliation, renewed agreements,
-    and dispute resolution.
-    \item \textbf{Secure handover between parties:} A proposed protocol had to
-    preserve identity and accountability as goods passed from Party A through
-    coordinating logistics providers to Party B, and in reciprocal exchange from
-    B to A. We model the ULC as coordinating that process, without assuming the
-    archaeological record proves such an institution existed.
-\end{itemize}
-These challenges organize the hypotheses developed below: the USS's two-layer
-information architecture, periodic meetings, the Asynchronous Peer-to-Peer Barter
-System (AP2PBS), and the Unicorn Logistics Confederation (ULC). The archaeological
-record does not directly document these institutions or practices.
+\section{The Harappan Trade Cycle Model}
+\label{sec:htcm}
+
+The statistical patterns and the reinterpreted archaeology described above are
+descriptive: they show what the record contains, not the process that produced
+it. Several processes could give rise to heavy-tailed stand distributions and a
+shared seal convention, including neutral copying, kin or clan marks, and state
+administration. We therefore propose an \textit{explanatory model}, an account of
+a process that would produce these patterns, whose requirements can be checked
+against the record and which yields expectations that existing or future data can be
+tested against. We call it the \textbf{Harappan Trade Cycle Model (HTCM)}. In it, many
+pairs of trading houses repeatedly meet, agree terms, dispatch goods, and settle, and
+the cycles of many pairs together give rise to the network structure observed in the
+statistics. HTCM and other mechanisms and institutions are a set a hypothesis, not a 
+result. We state what it requires, set those requirements against the record, and
+identify what would count against it.
+
+\subsection{Trade as a Cycle}
+\label{sec:htcm_cycle}
+
+The Indus civilization extended across on the order of a million square
+kilometres, linking communities with very different resources, crafts, and
+perhaps languages. Scale is itself the problem. Over such a space a trader
+cannot be present at both ends of a transaction, cannot personally know every
+counterpart, and cannot supervise goods through the many hands they pass
+between origin and destination.
+
+The key challenge is one of logistics of a variety of packages type to be
+safely conveyed multi-modally as well as via multiple parties spanning diverse
+regions of the Indus area. We propose that the Harappan sealing system played
+a central role in coordinating this complex logistics as well as accounting
+within the trade network.
+
+Four difficulties follow:
+\begin{enumerate}
+\item \textbf{Distance and time.} Principals are at far ends of both the
+dispatch and the receipt of goods, so execution must be \textit{asynchronous}.
+\item \textbf{Strangers and diversity.} Counterparts may share neither
+acquaintance nor language, so an agreement must be \textit{legible} to people
+who did not negotiate it, like the logistics workers. [\hyperref[claim:stand_identity]{Claim~\#1} ]
+\item \textbf{Custody.} Goods change hands repeatedly, so someone must
+\textit{guarantee} handover and condition when no ruler stands behind the
+transaction. \hyperref[claim:stand_identity]{Claim~\#1} allows logistics workers to
+know the address of the receiving party on every way point and handoffs.
+\item \textbf{Recurrence.} A network sustained by repeated dealing needs a
+regular occasion to reconcile accounts, renew relationships, and find new
+partners.
+\end{enumerate}
+Trade across a space of this size therefore cannot be a series of isolated
+exchanges. It must be organized as a \textit{cycle}: principals meet, agree,
+dispatch goods, and return to settle, and settlement is the occasion for the
+next meeting. We ask what such a cycle requires of the people, tokens, buildings,
+and institutions that carry it.
+
+We call the resulting framework the Harappan Trade Cycle Model (HTCM).
+HTCM is the umbrella under which the remaining components of this paper are
+organized. It comprises (a) the trade cycle itself, in four parts; (b) the
+two-layer information architecture of the seal (Section~\ref{sec:htcm_two_layer});
+(c) the Asynchronous Peer-to-Peer Barter Settlement protocol, AP2PBS
+(Section~\ref{sec:htcm_ap2pbs}), which executes the cycle; and (d) the Unicorn
+Logistics Confederation, ULC (Section~\ref{sec:htcm_ulc}), the coordinating
+institution that makes participation credible. The model is a reconstruction
+from the statistical and archaeological patterns reported above. The record does
+not document the cycle, the protocol, or the institution directly. Each component
+answers one of the four difficulties above: AP2PBS answers asynchrony and a secure
+method for long-distance barter trade, the two-layer architecture answers legibility,
+the ULC answers chain-of-custody, and the cycle answers recurrence.
+
+\paragraph{The four stages.}
+\begin{enumerate}
+\item \textbf{Trade show.} Principals gather at a venue to inspect goods,
+discover partners, and learn what is available. Face-to-face contact allows
+quality to be judged before any commitment is made.
+\item \textbf{Negotiation.} Principals A and B agree on goods, quantities, and
+quality standards. Under the inference of \hyperref[claim:stand_identity]{Claim~\#1} and
+\hyperref[claim:contracts]{Claim~\#3}
+the agreement is fixed on seals. This is so that it firstly establishes,
+ownership of goods when products are sealed and secondly as a routing
+token where the partner stand identity is used as the destination address.
+\item \textbf{Execution.} The agreed goods move asynchronously. Neither
+principal accompanies their own consignment; ULC agents handle sorting,
+storage, routing, and handover along the way.
+\item \textbf{Settlement.} Principals return with their tokens, match
+obligations against deliveries, resolve discrepancies, and retire settled
+tokens. Settlement is also the next cycle's meeting, since renewed or revised
+agreements are made at the same venue.
+\end{enumerate}
+
+\paragraph{Staggered cycles.}
+The cycle is not a single network-wide calendar. Each pair of principals runs its
+own cycle, offset in time from every other pair, so that at any hub a trade show
+may be in progress alongside negotiations, consignments in transit, and
+settlements. Seasonal conditions would still shape when travel and shipment were
+practical, and this may produce peaks of activity. The consequence for
+infrastructure is that venues and facilities at hub cities should show sustained
+use by many parties at once rather than occasional use by a single assembly.
+
+\paragraph{Parties and access.}
+The cycle involves three kinds of party: the two principals, A and B, and the
+ULC agents who witness, carry, and hand over goods on their behalf. We assume
+the facilities of the cycle (meeting halls, lodging, bathing, warehouses, and
+streets) were open to all participants, not reserved for the largest guilds. This
+assumption is consistent with the long tail of singleton stand types described
+earlier, which indicates that small participants held seals and therefore took
+part in the cycle.
+
+\subsubsection{From pairwise cycles to network structure.}
+
+Each cycle involves one pair of principals, but the cycles of many pairs overlap,
+and their combined effect may account for the network-level patterns reported in
+the Core Inferences. We propose four links, each consistent with the record
+but none demonstrated by it. First, partner choice at the trade show favours
+established houses. If each offering stand marks one commercial entity
+(\hyperref[claim:stand_identity]{Claim~\#1}), the heavy-tailed stand distribution,
+with $\alpha = 2.36$ in the preferential-attachment range
+(Section~\ref{subsubsec:offering_stands}), is what this choice rule would
+produce. Second, repeated convening rewards a shared convention. The growth of
+the Unicorn Seal System across periods
+(\hyperref[claim:uss_standard]{Claim~\#2}) and the partial cross-site agreement
+between stands and attributes (\hyperref[claim:institution]{Claim~\#4},
+Table~\ref{tab:cross_site}) are what repeated meetings without a ruler would be
+expected to maintain. Third, settlement is the stage at which many pairwise
+obligations can be netted at one place, which is cheaper than settling each pair
+separately, so settlement concentrates at hubs and dependence on them grows
+(\hyperref[claim:contracts]{Claim~\#3}). Fourth, a hub that fails interrupts every
+cycle that settles through it at once, whereas the loss of a peripheral trader
+interrupts few, the asymmetry expected of a scale-free network. In addition to
+sites being hubs, there are also top tier merchants \hyperref[claim:scale_hubs]{Claim~\#6}
+whose collapse could cause failures through the trade network 
+(\hyperref[claim:scale_free]{Claim~\#5}). Finally, the entire ULC itself could collapse if
+multiple or key top tier merchants collapse and there is no others to take up the slack.
+The same asymmetry may help explain persistence over roughly 700 years, since random
+losses at the periphery leave most cycles intact. On this reading, the cycle repeated across
+many pairs is the process that integrated the vast Harappan trade network. This remains a
+hypothesis. We leave open whether the trade cycle produced proposed mechanisms and
+institutions or trade scaled up and they grew out of it. Though we think the trade cycle
+needed the mechanism and institutions to grow it to the scale it did.
+
+\subsection{Requirements of the Cycle and What the Record Offers}
+\label{sec:htcm_requirements}
+
+Table~\ref{tab:htcm_requirements} states what each stage requires and sets
+against it the Harappan component proposed to meet the requirement and the
+archaeological correlate that bears on it. The requirements are derived from the
+four difficulties of trade at continental scale posed above and from the
+inferences above. The right-hand column states how strong the link to the record
+is. ``Observed'' marks a material fact, such as a statistical pattern or a
+building plan. ``Inferred'' marks a functional reading that the material is
+consistent with but does not demonstrate.
+
+\begin{landscape}
+\small
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{@{}p{3.8cm}p{5.7cm}p{7.4cm}p{4.5cm}@{}}
+\caption{Requirements of the Harappan Trade Cycle Model, the proposed Harappan
+component that meets each, and the archaeological correlate. Status distinguishes
+material facts (observed) from functional readings (inferred).}
+\label{tab:htcm_requirements}\\
+\toprule
+\textbf{Requirement} & \textbf{HTCM component} & \textbf{Archaeological correlate} & \textbf{Status} \\
+\midrule
+\endfirsthead
+\caption[]{Requirements of the Harappan Trade Cycle Model (continued).}\\
+\toprule
+\textbf{Requirement} & \textbf{HTCM component} & \textbf{Archaeological correlate} & \textbf{Status} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{4}{@{}l}{\textit{Stage 1--2: Trade show and negotiation}} \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Initial meetings and inspection of goods
+  & Trade show held at a hub venue; face-to-face inspection
+  & Large non-residential halls with no evidence of grain storage (Great Hall)
+  & Inferred \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Meeting places for many parties
+  & Open halls, lodging, bathing for arriving traders
+  & Great Hall, College Building, Great Bath at Mohenjo-daro
+  & Inferred \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Binding agreements without a ruler to enforce them
+  & Terms fixed on seals; seal pairs record the agreement (Claim~\#1, Claim~\#2 and Claim~\#3)
+  & Over 3,700 seals; stand types recurring across distant sites
+  & Observed (seals); inferred (function) \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Legibility across languages and regions
+  & Two-layer architecture: stand and attributes for handlers, script for principals
+  & Stand--attribute correlations (Cram\'er's V up to 0.76)
+  & Observed (pattern); inferred (function) \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Stage 3: Execution}} \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Asynchronous execution without either principal present
+  & AP2PBS: tablets and sealings travel separately from the goods' handlers
+  & Perforated tablets (Kanmer); sealings on packages (Lothal deposit)
+  & Inferred \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Neutral carriers and a guarantor of handover
+  & ULC agents at sites; two-key delivery
+  & Weights standardized across sites; way-station at Kotada Bhadli
+  & Observed (weights); inferred (institution) \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Warehousing and staging
+  & Hub warehouses for receipt, verification, and dispatch
+  & Granary at Mound F at Harappa and the Lothal warehouse, without agricultural storage evidence
+  & Observed (structures); inferred (function) \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Movement of loaded carts through settlements
+  & Cart-compatible streets; narrow gates as control points
+  & Two-way streets and narrow city gates (Kenoyer); toy carts and boats
+  & Observed \\
+\pagebreak
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Stage 4: Settlement, and renewal as the next Stage 1}} \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Parallel settlement by many pairs at once
+  & Settlement chamber with separate stations, staggered across pairs
+  & Pillared Hall: 20 pillars in a $4 \times 5$ grid forming parallel aisles; sloped, drained floor
+  & Observed (plan); inferred (function) \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Retirement of settled tokens
+  & Deliberate destruction of tablets and sealings once obligations net to zero.
+  & Pillared Hall settlement; drained floor; seals and tablets discarded in refuse pits
+  & Inferred; consistent with deliberate retirement of tokens \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Renewal at the point of settlement
+  & Phase~5 of one cycle opens Phase~1 of the next
+  & Polished stone with clay-pressing wear in the settlement hall
+  & Inferred \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Across all stages: sustained use and open access}} \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Support for many parties arriving and departing continuously
+  & Staggered cycles; hygiene and lodging at hubs
+  & Industrial-scale Great Bath; College; extensive drainage and house baths
+  & Observed (scale); inferred (function) \\
+\specialrule{0.2pt}{0.2ex}{0.2ex}
+Participation open to small traders
+  & Seals and facilities available beyond the largest guilds
+  & Long tail of singleton stand types
+  & Observed (tail); inferred (access) \\
+\end{longtable}
+\end{landscape}
+
+Two features of Table~\ref{tab:htcm_requirements} deserve emphasis. First, every
+stage has at least one material correlate, so no stage rests on inference alone.
+Second, the correlates come from different bodies of evidence (seal statistics,
+sealing contexts, warehouse plans, street design, and civic architecture) that
+were not assembled to support one another. Their joint consistency with a single
+recurring cycle is the argument of this section. If the cycle was real, it may
+have been the process that linked the network's participants to one another year
+after year, decade after decade, century after century; the sections that follow
+examine each of its components in turn, and Section~\ref{sec:architecture} reads
+the civic buildings of Mohenjo-daro and other settlements as its physical setting.
 
 \subsection{Two-Layer Information Architecture}
+\label{sec:htcm_two_layer}
 
 We propose that the statistical correlation within the USS is consistent with
 it being designed in two distinct layers:
@@ -1336,7 +1610,7 @@ it being designed in two distinct layers:
 \midrule
 Audience & Package sorters, dockworkers, & Guild members, scribes, \\
  & gatekeepers, handlers of goods & trade specialists \\
-Content & Guild emblem (stand) + visual & Product detail, quantities, \\
+Content & Guild emblem (stand) + visual & Reusable long running contract, product detail and metadata \\
  & confirmation checksum & types, measures \\
  & (neck/halter etc.) & \\
 Function & Rapid visual verification of & Precise record-keeping and \\
@@ -1364,7 +1638,7 @@ was damaged or illegible, handlers could fall back on visual pattern-matching
 rather than script; a package would also carry multiple impressions for
 redundancy. We propose that the offering stand served as the \textit{primary
 visual identifier}, quickly distinguishing one merchant's packages from another's,
-and that the characteristic attributes (neck, halter, ear, etc.) paired with it
+and that the characteristic attributes (neck, halter, ear, etc..) paired with it
 formed a \textit{confirmation protocol}. A handler would check the attributes
 against the expected bundle for that stand---``Does this Stand 16 display the
 expected Halter variants? Yes, so route to Vessel A''---allowing rapid sorting
@@ -1375,7 +1649,19 @@ several channels; the visual bundle was redundant there but reinforced identity.
 The stand-attribute correlations and the cross-site agreement reported earlier are
 consistent with such a convention, but do not show that it was used this way.
 
-\subsection{Periodic Meetings: Reconciliation, Renewal, and Innovation}
+Additionally, it is proposed as per Claim \#`1' that when a merchant's stand type
+is observed, and the merchant is a multi-site commercial entity, specific attributes
+may be used to disambiguate the merchant's location within the network. In this way,
+the stand type and attribute combination conveys not only the identity of the
+merchant but also the address of that commercial entity within the trade network.
+
+It is also to be noted as stated in Claim \#`1' the iconography is a visual
+gestalt that a trained worker in the logistic network could learn to distinguish
+different merchant houses. Furthermore, we propose that the multi-modal carts and
+boats perhaps would have these iconography displayed for quick sorting and routing.
+
+
+\subsection{Periodic Meetings: Reconciliation, Negotiation, Exchange, and Interactions}
 
 In this trade driven model, periodic meetings brought merchants together to manage
 the parts of trade that could not be completed through asynchronous shipment alone.
@@ -1387,71 +1673,17 @@ These gatherings would also provide occasions to negotiate new agreements and re
 existing terms. Merchants could respond to changing supplies and demand by setting
 new prices or exchange ratios, agreeing on quantities and quality standards, and
 introducing newly available products to trading partners. Repeated face-to-face
-contact could renew relationships and trust, while shared decisions could maintain
-compatible practices across the network. In this sense, meetings were not only
-settlement events but also forums for commercial coordination and innovation.
+interactions and contact could renew relationships and trust, while shared decisions
+could maintain compatible practices across the network. In this sense, meetings were not
+only settlement events but also forums for commercial coordination, ideas exchange,
+cultural exchange, and innovation dissemination.
 
-The archaeological record does not identify this protocol or institution,
-so their periodicity and functions remain inferential.
-
-
-\subsection{The Unicorn Logistics Confederation (ULC): Institutional Functions}
-
-The ULC's value proposition rested on several crucial functions that individual
-merchants could not provide independently without mutual coordination:
-
-\begin{itemize}
-\item \textbf{Guaranteed weight standardization:} The ULC maintained and distributed uniform
-weights (hexahedral chert stones) across all major sites. This ensured that when Party A
-contracted to send ``100 standard units of carnelian,'' Party B could verify the quantity
-using identical weights at their location. Without standardized weights, transactions
-would fail due to disputes over quantity.
-
-\item \textbf{Controlled seal manufacture and authentication:} The ULC controlled seal
-production and authorized them. A logistic entity encountering an unfamiliar
-seal could trust that if the ULC had authorized it, it belonged to a recognized guild.
-The production of seals may have been decentralized but still following ULC standards
-for stand and attribute bundle as well as repertoire of script.
-
-\item \textbf{Dispute settlement and arbitration:} When discrepancies arose—missing
-goods, damaged shipments, unmet contractual terms—the ULC provided neutral arbitration
-at seasonal settlement conferences. Parties brought their evidence (tablets with
-discrepancy markings, sealings), and ULC arbiters negotiated resolutions binding on all
-parties.
-
-\item \textbf{Secure delivery guarantee:} The ULC physically transported goods, provided
-waypoint security, and vouched for chain-of-custody. If goods were lost or stolen in
-transit, the ULC bore liability (subject to proof of delivery via sealings).
-
-\item \textbf{Counterparty risk underwriting:} This was the crucial function. Before the
-ULC, a merchant sending goods faced absolute risk: what if the counterparty never sent
-their promised goods back? The ULC solved this by vouching for both parties' good faith.
-By placing its reputation behind every transaction, the ULC reduced counterparty risk to
-manageable levels. Without this underwriting, stranger-based trade over such vast
-distances would have been economically irrational.
-
-\item \textbf{Multi-modal logistics coordination:} The ULC maintained expertise across
-diverse transport modes---carts, pack animals, river boats, maritime vessels---and knew
-optimal routing through different seasons and ecological zones. Individual merchants
-need not master all this knowledge; it would be impractical to do so individually.
-The ULC provided this expertise.
-\end{itemize}
-
-These functions explain why any guild would participate in the ULC---these services
-are inferential and not directly observable. The form of compensation remains
-uncertain: participation may have involved fees, licensing payments, membership
-contributions, reciprocal obligations, or other benefits exchanged for access to
-the ULC's services. Whatever the precise arrangement, the ULC solved coordination
-problems that isolated merchants could not solve alone, making participation valuable
-even for guilds that could not maintain independent long-distance infrastructure.
-Archaeological evidence from Kotada Bhadli (Kachchh) identifies possible
-caravanserai infrastructure, suggesting that such way-stations and logistics nodes
-existed to support long-distance trade networks and lending support to the hypothesis
-that a coordinating institution like the ULC would have maintained physical sites
-for goods staging, waypoint verification, and merchant assembly
-\citep{shirvalkar2025caravanserai}.
+The archaeological record does not identify these interactions, exchanges or institution,
+so their periodicity and functions remain inferential. The public spaces in various Harappan
+sites could have served these purposes.
 
 \subsection{Operational Model: Asynchronous Peer-2-Peer Barter System (AP2PBS)}
+\label{sec:htcm_ap2pbs}
 
 We propose an operational model that could explain this evidence: the
 Asynchronous Peer-to-Peer Barter Settlement (AP2PBS) protocol. AP2PBS is a
@@ -1462,37 +1694,54 @@ and sealings were used to actually handle the operational lifecycle of long-dist
 barter and settlement.  AP2PBS provided more than a sequence for moving goods: it
 anchored trust across an almost million-square-kilometre geography.  AP2PBS made
 distant exchange operationally legible; the ULC made participation in that system
-credible.
+credible. USS along with AP2PBS was the technology (\hyperref[claim:uss_standard]{Claim~\#2})
+that made long-distance trade possible.
 
 The following five phases outline how merchants, aided by the ULC, conducted
 asynchronous peer-to-peer barter across vast distances.
 
-\subsubsection{Phase 1: Conference—Initial Agreement}
+\subsubsection{Phase 1: Trade Show Conference and Negotiation—Initial Agreement}
 
 Merchants A and B meet face-to-face (at a conference venue, market hub, or port) to
 negotiate a future barter transaction:
 
 \begin{itemize}
 \item \textbf{Negotiation of terms:} Merchants agree on goods, quantities, and
-quality standards. Example: ``A will send 100 carnelian beads of grade X to B;
-B will send 50 grain sacks of quality Y to A.''
+quality standards. Example: ``A will send 100 goods X of grade X1 to B;
+B will send 50 goods Y of quality Y1 to A.''
 
 \item \textbf{Agreement inscription on seals:} The agreed terms are carved into
 unique seals. Each merchant designs or commissions a seal bearing their guild's
 unicorn + offering stand + confirmation attributes, with script encoding the
-product and quantity metadata.
+product and metadata.
 
-\item \textbf{Tablet exchange:} Each merchant produces two clay tablets impressed
-with their own seal (which have their guild's identifying attributes) and gives both
-tablets to the other party. These tablets are ``claim vouchers'' as well as ``routing
-manifest''. The ``claim voucher'' B is for A to claim goods from B delivered by the ULC.
-The ``routing manifest'' B is for A to send their goods with sealing A which the ULC will
-route to B.  This is the simplest form of a peer-to-peer barter arrangement.
+\item \textbf{Tablet exchange:} Each merchant produces three clay tablets impressed
+with their own seal (which have their guild's identifying attributes) and gives three
+tablets to the other party. These tablets are ``claim vouchers'', ``despatch vouchers''
+as well as ``routing manifest''.  The ``claim voucher'' B is for A to claim goods
+from B delivered by the local ULC agent.  The ``despatch voucher'' B is for local ULC
+agent to acknowledge receipt of goods from A for despatch. The ``routing manifest'' B
+is for A to send their goods with sealing A which the ULC will route to B.  The
+``claim voucher'', and ``despatch voucher'' will be held by the local ULC agent as
+they guarantee the fulfilment of the transaction.  This is the simplest form of a
+peer-to-peer barter arrangement which allows even smaller merchants to participate
+in long-distance trade under ULC auspices. We note here ``despatch voucher'' and
+``claim voucher'' could be held by Parties A and B respectively at each end.
 
-They could be multiple such pairs of tablets each indicating mutual obligations that
+There could be multiple such triplets of tablets each indicating mutual obligations that
 each party could keep as a record of their obligations across multiple cycles.
 We note here that these tablets may have perforations, allowing them to be strung
-and attached to the packages for usage as a routing manifest.
+and attached to the packages for usage as a routing manifest.  Additionally, ``routing
+manifest'' is the only tablet that needs the iconography, the others could be plain
+tablets with the script primarily used as receipts and discrepancy markings or logistic
+fees.
+
+\citet{meadow2000tiny} documents such tablets which are similar to seals with
+a smooth back - in our model these serve as ``routing manifest''. Further, we note that
+except for ''routing manifest'' other tablets could have only the script. 
+\citet{mukhopadhyay2023} describes many such seals and tablets that bear the
+same inscription at distant location that aligns with our model where parties may
+have the counterparty tablet at distant locations.
 
 \item \textbf{Parties depart:} Merchants return to their home settlements. The
 tablets are their portable proof of obligation. Without these tablets, the ULC will
@@ -1518,7 +1767,8 @@ impression) to the ULC agents. This tablet becomes the ULC's routing document—
 specifies the final destination and recipient. It likely was strung to the package
 for routing purposes. It would have to be strung to the package throughout its journey
 separate from the sealing itself to maintain the integrity of both the routing
-information and the package seal.
+information and the package seal. Local ULC agent also marks ``despatch voucher''
+on Tablet B to indicate acknowledgment of the handover and keeps it for safekeeping.
 
 \item \textbf{Departure:} The package (bearing Sealing A) and Tablet B (held by
 ULC agents) embark on transit. They will travel together to Party B's location
@@ -1543,7 +1793,8 @@ is the primary identifier across the entire network. Each guild maintains a dist
 stand composition and attribute set, visually recognizable at any waypoint across all
 sites and languages. This confirmation bundle is not decorative; it is logistics
 infrastructure coordinated by the ULC. It allows ULC handlers at multilingual waypoints
-to authenticate the shipment and forward it without reading script.
+to authenticate the shipment and forward it without reading script. The iconography
+also is a visual gestalt as mentioned earlier.
 
 \item \textbf{Permanent ULC site agents as network nodes:} At each major site
 (Harappa, Mohenjo-daro, Dholavira, Lothal, Shortugai, etc.), the ULC maintains
@@ -1554,7 +1805,7 @@ responsibilities form the operational backbone of the system: receiving
 shipments, verifying seals and tablets, holding goods in secure storage
 (warehouse), releasing consignments to outbound carriers or to the final
 recipient, managing weight standards, witnessing discrepancies, and gathering
-market intelligence on local trade flows and merchant behavior.
+market intelligence on local trade flows and merchant behaviour.
 
 \item \textbf{Market intelligence and counterparty monitoring:} The permanent
 site agent is the network's eyes and ears. By observing which merchants are
@@ -1569,13 +1820,8 @@ or unreliability, the site agent can flag it, allowing the ULC to reduce
 counterparty risk exposure.
 \end{itemize}
 
-\textbf{Link to ULC Functions:} Phase 3 operationalizes all ULC functions
-from Section 7.2. The permanent site agents enforce weight standardization
-( \textbf{Function 1}), authenticate seals via the confirmation bundle
-( \textbf{Function 2}), document discrepancies as future arbitration
-evidence ( \textbf{Function 3}), manage multimodal transport routing
-( \textbf{Function 6}), and gather the intelligence needed to underwrite
-counterparty risk ( \textbf{Function 5}).
+\textbf{Link to ULC Functions:} Phase 3 operationalizes all
+from \hyperref[sec:htcm_ulc]{ULC functions}. 
 
 \subsubsection{Phase 4: Two-Key Delivery Handover—Mutual Authentication}
 
@@ -1598,7 +1844,7 @@ Tablet B to Party B. Party B examines this tablet and confirms it bears
 their own seal—proof that the ULC agent is the genuine, authorized carrier
 sent by the original agreement.
 
-\item \textbf{Re-weighing and discrepancy marking:} ULC agents open the
+\item \textbf{Re-weighing and discrepancy marking or logistic fees:} ULC agents open the
 package in front of Party B as an official witness. They re-weigh the
 contents against standard weights. If shortages or damage are found,
 Party B marks these discrepancies directly onto the back of Tablet A
@@ -1606,28 +1852,33 @@ using a stylus (incising scratches to indicate units missing or damaged).
 
 \item \textbf{Sealing A as receipt:} ULC agents take Sealing A (only
 one, though packages may be stamped with multiple sealings bearing A's seal for
-redundancy), as proof that delivery occurred as contracted. Party B
-receives the goods and keeps Tablet A (with or without discrepancy markings).
-Tablet A is now a completed record of one leg of the transaction by Party A.
+redundancy), as proof that delivery occurred as contracted. ULC agent also
+keeps Tablet A (with or without discrepancy markings or logistic fees) for record keeping
+and later reconciliation during the clearing phase. Party B keeps Tablet B
+for their own records as receipt of goods. Tablet B would be marked as
+acceptance of delivery.
 \end{itemize}
 
 Similarly, Party B would complete asynchronously their leg of the transaction.
 
 \subsubsection{Phase 5: Reconciliation and Settlement—Periodic Clearing}
 
-At the turning of seasons, all principals reconvene at a central clearing venue:
+At the turning of seasons or at periodicity agreed between parties, all
+principals reconvene at a central clearing venue:
 
 \begin{itemize}
-\item \textbf{Token assembly:} Merchants bring their physical evidence.
-Party A brings Tablet B (with or without discrepancy markings); Party B brings
-Tablet A (with or without discrepancy markings). ULC agents bring delivery
-sealings.
+\item \textbf{Token assembly:} Merchants bring their physical evidence of
+receipt of goods.  Party A brings Tablet A; Party B brings Tablet B - all
+marked indicating receipt of goods. ULC agents bring delivery sealings and
+Tablet A and B (both ``despatch vouchers'' and ``claim vouchers'' - they
+may or may not be marked with discrepancies).
 
 \item \textbf{Obligation reconciliation:} Parties lay out tokens and reconcile.
-If Party A's Tablet B shows no discrepancies and Party B's Tablet A matches the
-goods received, the obligations cancel. If discrepancies exist (missing goods,
-damage), parties negotiate adjustments: partial refunds, compensatory goods
-in next cycle, or arbitration awards.
+If Tablet A and B shows no discrepancies, the obligations cancel. Since the cycle
+is asynchronous some obligations might be still pending. Further, goods might have
+been in transit or lost. If discrepancies exist (missing goods, damage), parties
+negotiate adjustments: partial refunds, compensatory goods in next cycle, or
+arbitration awards.
 
 \item \textbf{Deliberate destruction:} Once multi-party debts are
 squared and balanced to zero, the physical tokens (tablets and sealings) lose
@@ -1637,85 +1888,191 @@ deposits at the settlement venue. At this time if agreements breakdown or
 there is need for newer agreements, they destroy old seals.
 
 \item \textbf{Network reset:} The transactional cycle closes. Accounts are
-cleared. The platform resets for the next seasonal wave of trade. Parties
-depart, ready to negotiate new agreements.  Phase 1 of the next cycle then
-begins with the creation of new agreements and corresponding seals and
-tablets.
+cleared. The platform resets for the next period or seasonal wave of trade for
+the parties. Parties depart, ready to negotiate new agreements.  Phase 1 of the
+next cycle then begins with the creation of new agreements and corresponding seals
+and tablets or renewing old agreements by pressing new tablets.
 \end{itemize}
+
+
+\subsection{The Unicorn Logistics Confederation (ULC): Institutional Functions}
+\label{sec:htcm_ulc}
+
+The ULC's value proposition rested on several crucial functions that individual
+merchants could not provide independently without mutual coordination:
+
+\begin{itemize}
+\item \textbf{Guaranteed weight standardization:} The ULC maintained and distributed uniform
+weights (hexahedral chert stones) across all major sites. This ensured that when Party A
+contracted to send ``100 standard units of carnelian,'' Party B could verify the quantity
+using identical weights at their location. Without standardized weights, transactions
+would fail due to disputes over quantity.
+
+\item \textbf{Controlled seal manufacture and authentication:} The ULC controlled seal
+production and authorized them. A logistic entity encountering an unfamiliar
+seal could trust that if the ULC had authorized it, it belonged to a recognized guild.
+The production of seals may have been decentralized but still following ULC standards
+for stand and attribute bundle as well as repertoire of script.
+
+\item \textbf{Dispute settlement and arbitration:} When discrepancies arose—missing
+goods, damaged shipments, unmet contractual terms—the ULC provided neutral arbitration
+at seasonal settlement conferences. Parties brought their evidence (tablets with
+discrepancy or logistic fees, sealings), and ULC arbiters negotiated resolutions binding on all
+parties.
+
+\item \textbf{Secure delivery guarantee:} The ULC physically transported goods, provided
+waypoint security, and vouched for chain-of-custody. If goods were lost or stolen in
+transit, the ULC bore liability (subject to proof of delivery via sealings).
+
+\item \textbf{Counterparty risk underwriting:} This was the crucial function. Before the
+ULC, a merchant sending goods faced absolute risk: what if the counterparty never sent
+their promised goods back? The ULC solved this by vouching for both parties' good faith.
+By placing its reputation behind every transaction, the ULC reduced counterparty risk to
+manageable levels. Without this underwriting, stranger-based trade over such vast
+distances would have been economically irrational.
+
+\item \textbf{Multi-modal logistics coordination:} The ULC maintained expertise across
+diverse transport modes---carts, pack animals, river boats, maritime vessels---and knew
+optimal routing through different seasons and ecological zones. Individual merchants
+need not master all this knowledge; it would be impractical to do so individually.
+The ULC provided this expertise.
+\end{itemize}
+
+These functions explain why any guild would participate in the ULC---these services
+are inferential and not directly observable. The form of compensation remains
+uncertain: participation may have involved fees, licensing payments, membership
+contributions, reciprocal obligations, or other benefits exchanged for access to
+the ULC's services. \citet{mukhopadhyay2023} describes the varieties of taxes and
+licenses arrangements inferred from script internal evidences. Whatever the precise
+arrangement, the ULC solved coordination
+problems that isolated merchants could not solve alone, making participation valuable
+even for guilds that could not maintain independent long-distance infrastructure.
+Additionally, archaeological evidence from Kotada Bhadli (Kachchh) identifies possible
+caravanserai infrastructure, suggesting that such way-stations and logistics nodes
+existed to support long-distance trade networks and lending support to the hypothesis
+that a coordinating institution like the ULC would have maintained physical sites
+for goods staging, waypoint verification, and merchant assembly
+\citep{shirvalkar2025caravanserai}.
 
 \subsection{Archaeological Evidence: Reinterpreted according to AP2PBS}
 
 \subsubsection{Seal Distribution and Guild Identities}
 
-\citet{mukhopadhyay2023} documents seal contexts across the Indus civilization
-systematically. Her observations, compared with the AP2PBS model, show convergence
-on core points and demonstrate where AP2PBS adds operational detail. She proposes
+\citet{mukhopadhyay2023} and \citet{mukhopadhyay2019} documents seal contexts across the Indus civilization
+systematically. Mukhopadhyay's observations, compared with the AP2PBS model, show convergence
+on core points and demonstrate where AP2PBS adds operational detail. Mukhopadhyay proposes
 administrative and taxation functions; we determine that commercial function is
 a more parsimonious explanation, given the lack of evidence for an extractive or
 centralized state in the archaeological record. The following table presents this
 comparison:
 
-\begin{table}[htbp]
-\centering
-\caption{Mukhopadhyay's archaeological observations vs. AP2PBS operational interpretation.
-Mukhopadhyay establishes WHAT seals, tablets, and sealings were found and WHERE. AP2PBS
-explains HOW they functioned in practice.}
-\label{tab:mukhopadhyay_abs_comparison}
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{0.8}
-\begin{tabular}{@{}p{3.4cm}p{4.8cm}p{6.8cm}@{}}
+\begingroup
+% \scriptsize
+% \setlength{\tabcolsep}{2.5pt}
+% \renewcommand{\arraystretch}{0.8}
+\begin{longtable}{@{}p{3.8cm}p{5.8cm}p{6cm}@{}}
+\caption{Mukhopadhyay's archaeological observations vs. AP2PBS operational interpretation}
+\label{tab:mukhopadhyay_abs_comparison}\\
 \toprule
 \textbf{Artifact/Context} & \textbf{Mukhopadhyay's Finding} & \textbf{AP2PBS Operational Role} \\
 \midrule
-Seals (distribution) & Concentrated at gates, workshops, storage facilities
-with standardized weights & Permanent guild identity tools; ULC agents carry seals
-at each waypoint for authentication \\
+\endfirsthead
+\caption[]{Mukhopadhyay's archaeological observations vs. AP2PBS (continued).}\\
+\toprule
+\textbf{Artifact/Context} & \textbf{Mukhopadhyay's Finding} & \textbf{AP2PBS Operational Role} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Seals and weights (distribution) & Concentrated at gates, workshops, storage facilities
+with standardized weights & Permanent guild identity tools; ULC agents carry seals;
+trade function related to logistics, trade and commercial activity \\
 \midrule
 Identical iconography or inscriptions on seals, tablets and sealings at distant
-sites & Standardized regulation, permits, licensing & Asynchronous logistics: Seals
-at origin; tablets at destination (matching pairs); AP2PBS phases; \\
+sites & Standardized regulation, permits, licensing (see Fig 14 and 15 \citet{mukhopadhyay2023}) & Asynchronous logistics: Seals
+at origin; tablets/sealings at destination (matching pairs); AP2PBS phases \\
 \midrule
 Identical iconography with differing inscriptions on seals & Officials/artisans/
-merchants of same guilds/rulers/governing-bodies controlled/practiced differing
+merchants of same guilds/rulers/governing-bodies controlled/practised differing
 crafts/trade & We agree but frame it as commercial differentiation of products \\
 \midrule
 Differing iconography with similar inscriptions on seals & Officials/artisans/
-merchants of different guilds/rulers/governing-bodies controlled/practiced
+merchants of different guilds/rulers/governing-bodies controlled/practised
 similar crafts/trade & We agree but frame it as commercial competition for
 same products \\
 \midrule
+Inscriptions on tablets that are identical with numerical-metrological expressions on their
+reverse side & Standardized regulation, permits, licensing (see Fig 16 \citet{mukhopadhyay2023}) & 
+AP2PBS Phase 2/4 related receipts and discrepancy markings or logistical fees \\
+\midrule
 Inscribed sealing-pendants of Kanmer & Conjectured to be passports and
-gate-passes & Asynchronous logistics: Seals at origin; tablets and sealings at
-destination (matching pairs); AP2PBS phases; additionally, these may have served
-as high-security escorts for valuable consignments; or perforated tablets
-could have been used as the routing tablet \\
+gate-passes & AP2PBS phases; additionally, these may have served
+as high-security escorts for valuable consignments; or perforated tablets or pendants
+with only iconography could have been used as the ```routing manifest'' \\
 \midrule
 Similar tablets at distant sites & Bear seal impressions on obverse; smooth
 backs or with numerical-metrological notations. License and tax marking &
 Routing documents (Tablet B) held by ULC; claim vouchers (Tablet A/B) for
-counterparties; smooth backs allow discrepancy marking; see AP2PBS phases \\
+counterparties; smooth backs allow discrepancy or logistical fees marking; see AP2PBS phases \\
 \midrule
-Seal + weight association & Seals and weights co-occur at gates/workshops
+Seal + weight association & Seals and weights co-occur at workshops
 & ULC agents verify goods weight against standard measures before sealing
 (Phase 2) and after delivery (Phase 4) \\
 \midrule
 Script (no names/places) & Script encodes neither anthroponyms nor toponyms
-& Script encodes product metadata only; guild identity via seal, not written
-name; routing via tablet, not written address \\
+& Script encodes product metadata only; guild identity via stand iconography, not written address \\
 \midrule
-Iconography & Mukhopadhyay documents seal contexts systematically, proposing administrative and taxation functions & Permanent
+Iconography (at distant sites) & Mukhopadhyay proposes administrative organization/rulers/governing-bodies identity & Permanent
 guild identity. We confirm this via our statistical data - with commercial
 entity interpretation \\
-\midrule
-Disappearance after IVC decline & Seals/tablets/sealings cease ca. \ 1900 BCE
-& Trade system collapse: without ULC coordination, AP2PBS has no operational
-basis \\
-\bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}
+\endgroup
 
 \FloatBarrier
+
+Several examples from \citet{mukhopadhyay2023}(see Fig. 22) clarify this inference.
+For instance, the Lothal sealings L-161–170 bear the same script as the Mohenjo-daro
+seal M-895, yet they feature elephant and unicorn iconography, respectively. Under
+the AP2PBS interpretation, this indicates competing merchants trading the same
+goods at Mohenjo-daro and Lothal. Conversely, the Mohenjo-daro seal M-122 and
+Lothal sealing L-146 share both the same script and unicorn iconography (though
+the offering stand cannot be identified), which can be interpreted as a direct
+shipment of goods from Mohenjo-daro to Lothal.  Mukhopadhyay also documents Lothal
+sealings L-189, L-190, L-194 etc. carrying impression of multiple impressions with
+different inscriptions with occasionally even different iconography - in AP2PBS
+this is consistent with consolidated storage of goods from different merchants.
+
+Furthermore, Mukhopadhyay demonstrates that these same sealings (L-161–170) were stamped
+onto various commodity containers—including wooden boxes, leather sacks, and
+multiple types of pottery vessels—and stored in dedicated rooms and storage
+structures marked with the same script. This aligns with the AP2PBS logistical
+function of consolidating outbound shipments of similar goods into centralized
+storage.
+
+Additionally, we identified that seals H-407 (Harappa) and M-32 (Mohenjo-daro)
+feature different offering stands (i.e., merchant houses) alongside an identical
+script. Under the AP2PBS interpretation, this likewise indicates two distinct
+merchant houses dealing in the same goods.
+
+\citet{mukhopadhyay2023}’s observation that identical inscriptions appear across
+diverse packages "could not a recorded quantities of commodities associated to
+specific commercial transaction" is persuasive if read as showing that reusable
+steatite seals did not encode one-off parcel counts or bespoke container contents.
+Rather than treating the seal scriptas a literal packing slip of quantities and weights,
+our model treats the seal inscription as a \textbf{reusable contract/commodity-class/account
+key} (where a single or a set of symbol would mean "100 units of grade Y commodity
+X"), while standardized chert weights establish actual quantities at handoff and tablet
+reverse annotations record shipment-specific discrepancies for later asynchronous
+settlement. Furthermore, because a single bilateral contract (and its bilateral seals)
+could govern a \textbf{multi-container/multi-product consignment}—spanning jars,
+wrapped bales, mats, and interim storeroom locks—the identical seal inscription naturally
+appears across diverse container types. Any numerical signs embedded in the carved seal
+script therefore represent \textbf{invariant parameters of the agreement or licensing/contract
+tier} rather than bespoke per-parcel item counts, while actual delivery quantities and
+shortages are verified with standardized weights and recorded dynamically on the
+matching tablet at receipt.
 
 \subsubsection{Frenez's Warehouse Evidence: Logistics and Operational Patterns}
 
@@ -1727,64 +2084,90 @@ show how these warehouse patterns could have functioned in long-distance
 trade coordination. The following table maps Frenez's documented findings to
 AP2PBS phases:
 
-\begin{table}[H]
-\centering
+\begin{longtable}{@{}p{3.8cm}p{5.8cm}p{6cm}@{}}
 \caption{Frenez's Lothal sealing data interpreted through AP2PBS operational model.
 Frenez documents archaeological patterns; AP2PBS explains their functional meaning
 for trade logistics.}
-\label{tab:frenez_abs_comparison}
-\begin{tabular}{@{}p{4cm}p{6cm}p{6cm}@{}}
+\label{tab:frenez_abs_comparison}\\
 \toprule
 \textbf{Sealing Pattern} & \textbf{Frenez's Observation} & \textbf{AP2PBS
 Interpretation (Phases 1–5)} \\
 \midrule
-Multi-seal sealings (up to 5 seals per sealing) & L-189, L-190 bear 4 seals
-each & Multiple guilds' packages staged together in warehouse pending
-consolidated shipment (Phase 3 waypoint staging) \\
+\endfirsthead
+\caption[]{Frenez's Lothal sealing data interpreted through AP2PBS (continued).}\\
+\toprule
+\textbf{Sealing Pattern} & \textbf{Frenez's Observation} & \textbf{AP2PBS
+Interpretation (Phases 1–5)} \\
 \midrule
-Dense warehouse cluster (70 in one square meter) & Sealings concentrated in
-Block C, SRG3, Layers 2–3 & Logistical queue: outbound shipments awaiting
-transport; temporary accumulation before dispatch (Phase 3) \\
+\endhead
 \midrule
-Diverse containers (wooden boxes, pottery, sacks, canes) & L-161–172 (boxes),
-L-177–181 (pottery), L-126 (sacks), L-134–140 (canes) & Different commodity
+\endfoot
+\bottomrule
+\endlastfoot
+Multi-seal sealings (many seals per sealing) & L-189,190,191 bear 3 impression; 1 unrecognized motif with
+5 impressions  93 sealings with up to 130 impressions & Multiple guilds' packages staged together in
+warehouse pending consolidated shipment (Phase 2/3 waypoint staging) \\
+\midrule
+Dense warehouse cluster (70 in a cluster; total 93 with 130 impressions; total of 67 seals) & Sealings concentrated in
+Block C, SRG3, Layers 2–3 & ULC-held receipts (Phase 4) \\
+\midrule
+Diverse containers (wooden boxes, pottery, sacks, canes) & L-123, L-161–172 (boxes),
+L-129,133,135,137,139,147,159,176-7,186,194-197,200 (pottery), L-130,138,189-191,198,207 (structures), etc & Different commodity
 types require different containers; ULC managed multimodal packing
 (Phase 2–3) \\
 \midrule
-Fingernail tallies on boxes & L-161–172 bear 1–6 tally marks & Discrepancy
-records: units missing, damaged, or reconciled at delivery (Phase 4 re-weighing) \\
+Fingernail tallies on boxes & L-142 bear 5 tally marks; maximum 6 tallies & Discrepancy
+records or logistic fees: units missing, damaged, or reconciled at delivery (Phase 4 re-weighing) \\
 \midrule
-Seal reuse (13 seals, 76 impressions) & High-frequency seals (L-6: 16
-impressions; L-37: 12 impressions) & Durable guild seals reused across multiple
-shipments; contrasts with one-time-use sealings (Phase 2 creation,
-Phase 4 handover) \\
+Seal reuse (13 seals, 76 impressions, 54 impression using seals used once) & High-frequency seals on a variety of
+fastenings like small vessels, boxes,  leather bags etc & Goods in transit (Phase 1 - despatch; or Phase 4 - receipt) \\
 \midrule
-Pegs-on-wall sealings & L-179, L-206 with vegetal fiber ropes & Storage room
+Pegs-on-wall sealings & L-152,154,157,173,175,179,192,206 with vegetal fiber ropes & Storage room
 locks for batched goods: temporary security during Phase 3 warehouse staging \\
 \midrule
 Unfired sealings + accidental fire preservation & 70 sealings preserved only
 by fire at Lothal & Sealings are disposable: routinely destroyed after use
 (Phase 5 clearing); fire preserved only rare intact examples \\
 \midrule
+Elephant seal on 12 sealings & Elephant seals occur typically at Mohenjo-daro and Harappa
+& Consistent with sealings preserved for later reconciliation for inbound goods at Lothal from other
+locations; elephant seals could have been used at Lothal but not found \\
+\midrule
+Sealing administrative archive & Suggest poorly specialized administrative management
+of warehouse; no clear indications of number of administrative cycles & Aligns with Phase 2 and
+Phase 4 stages of AP2PBS \\
+\midrule
 10:1 seal-to-sealing ratio (across Indus) & ~5,000 seals known vs. \ ~130–140
 sealings & Seals are permanent tools (reused across many cycles); sealings are
 temporary labels (created per-shipment, destroyed at settlement) \\
-\bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}
 
-The Lothal sealings were also classified with respect to their find spots
-to be from the "warehouse" context. It is also noted that this area was near the
-place where boats docked - again reinforcing the trade context of these seal,
-sealing, and tablet finds. \citet{frenez2024} classifies most of the finds
-to the "warehouse," where he identifies multi-stamped sealings - we interpret these
-as packages awaiting shipment before loading onto boats that would eventually
-carry them.
+It is also noted that this area was near the place where boats docked - again
+reinforcing the trade context of these seal,sealing, and tablet finds. \citet{frenez2024}
+classifies most of the finds to the "warehouse".
 
 
 \subsection{Predictions and Confirmations of AP2PBS}
 
 The AP2PBS model generates a series of testable predictions.
+
+\subsubsection{Confirmation of AP2PBS Predictions: Data from Bahata Mukhopadhyay}
+
+If the offering stand identified a trading house and its home settlement, and the
+script specified goods or terms, then the same commercial expression should be able
+to recur under different stands, and the same stand should be able to accompany
+different expressions. There are such examples documented in \citet{mukhopadhyay2023}.
+
+\citet{mukhopadhyay2023} also describes tablets with scripts on one side and
+markings on the other; Mukhopadhyay infers license slabs and taxes.  This could also be
+consistent with AP2PBS where you may have discrepancy or logistic fees or receipt markings on tablets
+that ULC agents and parties may agree upon. It is also consistent with ULC and parties
+agreeing to fees and obligations for the ULC for the logistics service that they
+provide.
+
+Further, \citet{mukhopadhyay2023} also describes many seals and tablets that bear
+the same inscription. It needs further study whether these had different stand
+iconography.
 
 \subsubsection{Stand and Script commonality}
 
@@ -1793,30 +2176,36 @@ common script.  It would suggest that the commercial entity specializes in a
 particular class of goods or trade activity, perhaps with multiple partners.
 
 If a particular stand type had a large inventory of scripts, it would likely indicate
-the breadth of products or transaction that guild had.
+the breadth of products that guild had. A limited inventory of scripts,
+on the other hand, might indicate specialization in a narrow range of goods or
+activities.
 
 \subsubsection{Trade Linkages}
 
 Identical inscriptions or iconography on seals and tablets found at sites separated
-by hundreds of kilometers are consistent with two parties holding complementary
+by hundreds of kilometres are consistent with two parties holding complementary
 routing and claim tablets at opposite ends of a trade arrangement. In the AP2PBS
 model, one party's tablet authorizes a claim or provides routing authority for the
 other party, while the corresponding seal or tablet authenticates the consignment
 at the other end. Such a match links the two sites by at least one leg of the trade,
 without by itself demonstrating a complete route, a single commercial owner, or
-the full sequence of intermediaries between them.
+the full sequence of intermediaries between them. \citet{mukhopadhyay2023} list
+such lists of seal and tablets at distant locations in Fig 15 (or her paper) which have
+the same script, in her paper which is consistent with AP2PBS.
 
 \subsubsection{Venues for Periodic Settlement and Conference}
 
-AP2PBS barter arrangements require periodic settlement meetings in a large, non-residential
-structures capable of hosting multiple merchants for periodic conference and settlement
-would be expected. Functional venues could include spacious halls with aligned seating,
-and nearby storage areas for goods staging. Such venues would not be temples or palaces
-but explicitly commercial infrastructure.
+AP2PBS barter arrangements require periodic settlement meetings in a large,
+non-residential structures capable of hosting multiple merchants for periodic
+conference and settlement would be expected. 
 
-Pillared hall, as found in Mohenjo-Daro, may have served this function, providing a
-covered space for merchants to reconcile tablets and sealings in addition to negotiate,
-and settle disputes.
+Pillared hall, as found in Mohenjo-Daro with multiple aisles, may have served this
+function, providing a covered space for merchants to reconcile tablets and sealings
+in addition to negotiate, and settle disputes. \citet{possehl2002indus} speculates
+about "this curious arrangement of paving is a mystery, and I have no idea as to
+its function".  \citet{marshall1931} too says the entire matter "cries aloud for
+intelligent excavation". Our functional reconstruction provides a parsimonious
+solution to this mystery that is consistent with its architectural purpose.
 
 \subsubsection{Scarcity of Tablets and Sealings Relative to Seals}
 
@@ -1828,20 +2217,31 @@ single deposit. This ratio is exactly what AP2PBS predicts: reusable seals creat
 thousands of tokens; disposable tablets and sealings create only dozens of
 archaeological traces.
 
-\subsection{Why AP2PBS Explains the Unicorn Dominance}
+\subsubsection{Soil analysis of debris near Pillared Hall}
+
+Because settled pairs are deliberately destroyed upon reconciliation under the AP2PBS
+model, geochemical analysis of soil from disintegrated tablets and sealings—specifically
+targeting the north side of the Pillared Hall, where the paved strips slope northward—
+should trace the non-local provenance of incoming sealings' clay and further corroborate
+the hall's role as a hub for settlement and reconciliation. The section [\hyperref[sec:ph]{
+Pillared Hall}] describes the process of reconciliation
+
+
+\subsection{Why HTCM Explains the Unicorn Dominance}
 
 As velocity of trade increased, the network expanded. More merchants, more guilds, more
-products, more trade links.  The unicorn's dominance is therefore a direct consequence
-of AP2PBS and ULC driving network expansion.
+products, more trade links.  The Unicorn's dominance as described in \citet{ameri2013regional}
+is therefore a direct consequence of HTCM and ULC driving network expansion.
 
-This functional trade related innovation is consistent with what the quantitative evidence
-documents.  The diachronic data reveal a distinctive statistical signature: rapid adoption
-cascade followed by plateau, consistent with preferential-attachment dynamics in
+This functional trade related innovation (AP2PBS) is consistent with what the quantitative
+evidence documents.  The diachronic data reveal a distinctive statistical signature: rapid
+adoption cascade followed by plateau, consistent with preferential-attachment dynamics in
 an expanding network.  The network's observed growth trajectory is the expected outcome
-hen a decentralized coalition of independent traders adopts a politically neutral,
+when a decentralized coalition of independent traders adopts a politically neutral,
 scalable trade protocol.
 
 \section{A Functional Reinterpretation of Harappan Civic Architecture}
+\label{sec:architecture}
 
 \subsection{Form Follows Function: Trade Infrastructure, Not Temples and Palaces}
 
@@ -1874,6 +2274,7 @@ distributed commercial coordination.
 \subsection{Three Functional Venues}
 
 \subsubsection{The Pillared Hall: Phase 5 Settlement Chamber}
+\label{sec:ph}
 
 \textbf{Physical evidence:}
 \begin{itemize}
@@ -1892,10 +2293,11 @@ space into parallel aisles---a design suited to repeated, simultaneous, independ
 operations rather than collective gathering. The pillars themselves are not merely 
 structural necessity; they are logistics infrastructure. This geometry solves a specific 
 operational problem: enabling multiple independent trading pairs to reconcile accounts 
-in parallel, in orderly stations, without interfering with one another. A parliament 
-or temple does not require this. AP2PBS Phase 5 reconciliation logic suggests that
-obligations were netted out in these parallel trading stations and tablets and
-sealings were systematically destroyed and later washed away.
+in parallel, in orderly stations, without interfering with one another.  AP2PBS Phase 5
+reconciliation logic suggests that obligations were netted out in these parallel trading
+stations and tablets and sealings were systematically destroyed and later washed away
+thus perhaps accounting for what \citet{meadow2000tiny} and \citet{kenoyer2010inscribed}
+say about seals and tablets typically being found in street deposits, drains, and refuse pits.
 
 \textbf{Function (Phase 5 reconciliation):}
 \begin{itemize}
@@ -1910,9 +2312,13 @@ sealings were systematically destroyed and later washed away.
 \textbf{The polished stone as evidence:} The repeated wear pattern on the polished 
 stone surface indicates sustained, regular pressing activity. Within the AP2PBS 
 framework, this is consistent with decades of clay-tablet pressing during Phase 5 
-reconciliation cycles. Mackay's alternative (leather-working) remains possible on 
+reconciliation and renewal cycles. Mackay's alternative (leather-working) remains possible on 
 physical evidence alone, but the wear pattern sits less naturally with the hall's 
 other diagnostic features.
+
+Though this function is consistent with AP2PBS or similar such settlement frameworks,
+it remains inferential rather than directly evidenced. Further, it gives a plausible
+explanation about this curious building architecture.
 
 \subsubsection{The Great Hall: Market Intelligence Hub}
 
@@ -1923,7 +2329,7 @@ zero grain). Architecture rules out residential, temple, or storage use.
 \textbf{Function (seasonal conference):}
 \begin{itemize}
 \item \textbf{New product showcase:} Merchants introduce goods; agree on new
-seal templates and product codes
+contracts after negotiations
 \item \textbf{Market intelligence exchange:} Prices, harvests, demand signals
         from distant hubs (Magan, Dilmun, regional nodes)
 \item \textbf{Coordination among partners:} Periodic gathering of trading
@@ -1937,7 +2343,8 @@ Though this function is inferential rather than directly evidenced.
 
 The scale and layout of the Great Hall---ruled out for residential, temple,
 or storage use---are consistent with a venue for periodic large-scale
-commercial gathering.
+commercial gathering. Perhaps, trade fairs occurred here periodically
+for the variety of crafts and goods that Harappan so extensively traded.
 
 \subsubsection{The Great Bath: Essential Hygiene Infrastructure}
 
@@ -1949,7 +2356,7 @@ not luxury.
 cart drivers, and warehouse handlers covered in salt, silt, and dust---an
 unavoidable consequence of maritime, riverine, and overland cartage. The need
 for bathing, however, did not depend solely on periodic settlement conferences.
-The daily operation of a major commercial center---receiving raw materials,
+The daily operation of a major commercial centre---receiving raw materials,
 processing goods, loading and unloading consignments, handling animals and
 carts, and dispatching outbound shipments---would itself have created a
 continuous occupational hygiene requirement. In the hot climate of the Bronze
@@ -1961,7 +2368,7 @@ Before Phase 5 reconciliation, in which counterparties sat face-to-face for
 extended negotiation and physical exchange of tokens, bathing would also have
 served a social and presentational function. The Great Bath can therefore be
 understood as practical civic infrastructure supporting the daily logistics of
-the commercial center, with periodic meetings providing an additional reason
+the commercial centre, with periodic meetings providing an additional reason
 for its use rather than its sole purpose. Within the AP2PBS reconstruction, it
 was not merely a luxury or ritual amenity but part of the hygiene infrastructure
 required by sustained Bronze Age production, procurement, and exchange.
@@ -1977,7 +2384,7 @@ required by sustained Bronze Age production, procurement, and exchange.
 
 The Harappan emphasis on bathing infrastructure---individual house baths,
 extensive drainage, and this monumental public facility---is more parsimoniously
-explained as civic infrastructure supporting commerce at scale than as a
+explained as civic infrastructure supporting trade at scale than as a
 religious or purely domestic amenity.
 
 \subsection{The Integrated Commercial Precinct: Seasonal Cycle}
@@ -2035,10 +2442,9 @@ Ravi River, linking it geographically to riverine transport and Harappa's
 hinterland. The assemblage includes approximately 173 square seals, 36 rectangular
 seals, 164 bas-relief tablets, and 215 inscribed tablets, but no comparable
 accumulation of sealings \citep{fuls2023catalog}. This combination is consistent
-with a facility where durable identity tools and tablets were handled or stored
-while temporary package sealings moved on or were removed. It supports a logistics
-interpretation, but does not establish the building's function or the proposed
-workflow.
+with a facility where seals and tablets were handled or stored to sign goods that were
+either inbound or outbound, while temporary package sealings were applied on or
+were removed.
 
 \subsubsection{Lothal: Warehouse as Sealing Archive}
 
@@ -2093,7 +2499,7 @@ telecommunications and the internet, where standardization is likewise diagnosti
 of network externalities. The hubs of such a network, the multi-site stands and
 the large sites, can be read as the ``heterarchies'' that
 \citet{vidale2018heterarchic} describes as ``the power systems that ruled the
-polycentric'' cities of the Harappan Civilization: several centers of influence
+polycentric'' cities of the Harappan Civilization: several centres of influence
 without a single apex. The institutional requirements of this self-organization
 are detailed in the next section.
 
@@ -2110,9 +2516,10 @@ The evidence rests on multiple pillars:
     distinguished from the power law in this small sample.
     \item \textbf{Guild sizes follow a power law:} a few dominant guilds account for
     a disproportionate share of seals, while many guilds appear only once.
-    \item \textbf{The power law persists across periods:} guild-size distributions
-    remain heavy-tailed from 3A to 3C, so the hub-and-spoke structure is not an
-    artifact of a single period, although the early samples are small.
+    \item \textbf{Power-law fits across periods:} the fitted tails in periods
+    3B and 3C are not rejected by the fixed-cutoff bootstrap, but the samples
+    are small and period 3A is uninformative. This does not establish a
+    persistent power law or hub-and-spoke structure.
     \item \textbf{Stand and attributes form a shared convention:} stand type is
     strongly associated with the other attributes, and the same stand tends to carry
     the same attribute values across sites, which is consistent with a coordinated
@@ -2149,12 +2556,12 @@ transaction lifecycle:
 \toprule
 \textbf{Form} & \textbf{Function} & \textbf{AP2PBS Role} \\
 \midrule
-Seal on steatite (permanent) & Long running contract \& guild identity & Phase
-        1 negotiation; Phase 1 sealing; reusable across cycles \\
+Seal on steatite (permanent) & Reusable long running contract \& guild identity & Phase
+        1 negotiation; Phase 2 sealing; reusable across cycles \\
 Sealing A/B (impressed on package) & Integrity proof; tamper-evident; executed
-        delivery & Phase 2 and 4 shipment; proves origin, integrity and sealing receipt \\
-Tablet A/B with flat back & Claim voucher + discrepancy record + routing slip
-        & Phase 3 routing; Phase 4 claim voucher; Phase 5 reconciliation; bilateral marking of shortages \\
+        delivery & Phase 2 and 4 shipment; proves origin, integrity and sealing receipt; transaction ledger \\
+Tablet A/B with flat back & Claim voucher and receipt + discrepancy record or logistic fees + routing slip
+        & Phase 3 routing; Phase 4 claim voucher; Phase 5 reconciliation; bilateral marking of discrepancies; transaction ledger \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2170,12 +2577,12 @@ This dual property allowed:
 \item \textbf{Confirmation across distance:} The confirmation bundle (unicorn + offering
         stand + attributes) could be recognized at any waypoint without language
         intermediation
-\item \textbf{Legal continuity:} Jamison's multi-site seal groups (21 of 55 groups
-        span multiple sites, 38\% cross-site distribution) represent guild networks
-        persisting across decades and geography
+\item \textbf{Legal continuity:} ULC and each of the principals held irrevocable
+        evidence of their leg of the barter obligation till settlement
+\item \textbf{Distributed transaction ledger:} Tablets A and B held receipts and discrepancies;
+        evidence of completion of each leg of the logistic chain and could be used as a ledger
+        that expired its utility at the end of each reconciliation cycle.
 \end{itemize}
-
-The offering stand variants encode market structure directly into the seal iconography.
 
 \subsection{Scale-Out: Trade Logistics and the Gridiron across the Harappan Civilization}
 
@@ -2199,7 +2606,7 @@ under-appreciated as a driver of the earliest urban gridiron.
 The logistics of this network plausibly grew out of pastoralism. Pastoral groups
 already moved herds between uplands, plains and river valleys, and so knew the
 seasonal routes, the water and fodder stops, and the people at either end. As
-trade developed, some of them plausibly became intermediaries specializing in
+trade developed, some of them became intermediaries specializing in
 long-distance movement, first with pack animals and then with carts. Each step
 added a skill: managing teams of oxen and maintaining carts, choosing and keeping
 routes, and knowing what was scarce and what was in surplus in distant regions.
@@ -2215,7 +2622,8 @@ rounded building corners found at some sites are consistent with protecting wall
 from passing carts. The gridiron was the capillary system of the cart network,
 feeding the arteries of the Sindhu and the sea: straight streets reduced friction
 and perpendicular intersections simplified routing. Carts may thus have accelerated
-gridiron urbanism, in addition to the light advantages of a north--south alignment.
+gridiron urbanism, in addition to the north--south alignment to cardinal directions
+as well as to maximize light for craftwork.
 
 We propose that the gridiron was laid down when trade scaled, and that it came
 first as a cart track outside the regular settlement where carts lined up to load
@@ -2234,7 +2642,7 @@ in a barter economy became concentrated, and urbanism seems to have followed the
 gradient of increasing trade.
 
 The Early-to-Mature Harappan transition looks in the archaeological record like a
-phase transition---not gradual linear growth but a relatively rapid nonlinear jump
+phase transition---not gradual linear growth but a relatively rapid non-linear jump
 to a new organizational level. That's exactly what growth and preferential attachment
 network dynamics produce. Once a few nodes adopt the fast (for the Bronze age)
 logistics-optimized model successfully and begin attracting disproportionate trade
@@ -2245,14 +2653,14 @@ Late Harappan seems to go back to geometric seal motifs, with local, perhaps
 family-based trade continuing. Perhaps the local, family-based trade always existed
 through the Mature Harappan alongside the high-throughput trade across vast distances.
 
-The Mature Harappan package---grid cities, standardized weights, seals, carts,
-flat-bottomed and maritime boats---isn't a collection of independent innovations
+The Mature Harappan package --- grid cities, standardized weights, seals, carts,
+flat-bottomed and maritime boats --- isn't a collection of independent innovations
 that accelerated trade. It's a single integrated response to trade network scaling,
 appearing together because the competitive pressure from trade scaling that drove
 one drove all of them simultaneously.
 
-This mirrors modern infrastructure revolutions (arrival of railroads - reorganized
-cities, inter-state highways - the suburban sprawl, internet - information
+This mirrors modern infrastructure revolutions (arrival of railroads --- reorganized
+cities, inter-state highways --- the suburban sprawl, internet --- information
 networks): slow build-up, then rapid reorganization into a new scaling regime,
 followed by eventual transformation when conditions change.
 
@@ -2275,7 +2683,7 @@ all the features that are diagnostic of Harappan civilization would disseminate
 periodically, the Sindhu template would spread as though by osmosis.
 
 This kind of periodic assembly of a variety of peer expertise perhaps is the most
-parsimonius explanation of the remarkable standardization over a vast geography.
+parsimonious explanation of the remarkable standardization over a vast geography.
 These meetings were driven by the different cycles of the wide array of products
 and commodities that the Harappans traded - including bricks, sanitation and other
 technology that is diagnostic of Harappan civilization.
@@ -2291,7 +2699,7 @@ Voluntary adoption spread because:
         efficiency of standardization
 \item \textbf{Economic advantage:} Merchants preferentially traded at standardized
         sites; peripheral sites faced competitive disadvantage
-\item \textbf{Portable expertise:} Master carvers and engineers traveled between
+\item \textbf{Portable expertise:} Master carvers and engineers travelled between
         sites, disseminating standardization
 \item \textbf{Switching costs:} Once a site adopted standardized bricks and weights,
         reverting to non-standard materials meant inventory incompatibility
@@ -2321,7 +2729,7 @@ and time scales despite lack of centralized authority.
 The Late Harappan transition represents network-level cascade failure, not
 gradual decline.  When hub sites failed---whether from environmental stress
 (Ghaggar-Hakra river shifts), trade disruption (Mesopotamian network collapse),
-or other factors---the system unraveled suddenly:
+or other factors---the system unravelled suddenly:
 
 \begin{itemize}
 \item \textbf{Loss of standardized weights:} Without hub metrologists maintaining
@@ -2353,18 +2761,18 @@ Decipherment programs, such as the Sangam Rebus theory, Proto-Indo-Aryan reading
 and general linguistic approaches, begin by assuming that \textbf{the script
 primarily encodes language}, and ask which language the signs record. The present
 work begins instead from the trade context in which the Unicorn Seal System (USS)
-appears, and asks what problem the seals were solving pertain to trade. We therefore
+appears, and asks what problem the seals were solving pertaining to trade. We therefore
 ask what information a Bronze Age long-distance trade protocol would \textit{need to
-communicate}. Merchants separated by hundreds of kilometers who exchange goods
+communicate}. Merchants separated by hundreds of kilometres who exchange goods
 asynchronously must agree beforehand on standard weights and measures, quality
 grades, ownership authentication, routing, receiving authority and settlement
-rules; without these, delayed exchange cannot be verified. The signs are
-therefore read first as logistical categories (commodity, quantity, container,
-destination, weight class) and not as words. A boat-like sign is a candidate
-for a vessel class because vessel type is information such a system would need,
-not because it resembles a boat. The two programs are different research
-programs, and each can be judged by how well it explains the archaeological
-observations: brevity, repetition and the absence of personal identification.
+rules; without these, delayed exchange cannot be verified. The signs are therefore
+read first as logistical categories (commodity-mix, quantity, container, weight class)
+and not as words. A boat-like sign is a candidate for a vessel class because vessel type
+is information such a system would need, not because it resembles a boat. The two
+programs are different research programs, and each can be judged by how well it
+explains the archaeological observations: brevity, repetition and the absence of
+personal identification.
 
 The script appears on seals, tablets and sealings. Inscriptions are short
 (typically 4--5 signs), highly repetitive, and conspicuously lack personal names
@@ -2372,10 +2780,10 @@ and place names. These properties are puzzling if the script records speech, but
 are expected of operational notation. \citet{mukhopadhyay2023} concluded that the
 script does not encode anthroponyms or toponyms but ``trade and commodity
 control,'' and the stand statistics are consistent with her conclusion: identity
-was carried visually by the Unicorn, the stand and its attribute bundle, so
-the inscription did not need to name the parties. Identical signs recur across
-sites, which indicates standardized codes and not local linguistic variation, and
-metrology signs occur in spatial association with hexahedral weights, which
+was carried visually by the Unicorn, the stand and its attribute bundle (as a visual
+gestalt), so the inscription did not need to name the parties. Identical signs recur
+across sites, which indicates standardized codes and not local linguistic variation,
+and metrology signs occur in spatial association with hexahedral weights, which
 suggests a notational link between the script and standardized measures.
 
 The rare signs fit the same reading. Of roughly 400 distinct signs, 113 occur
@@ -2383,8 +2791,8 @@ only once (hapax legomena) and 47 only twice. If a guild introduced a new
 commodity, it could agree a provisional sign with its trading partner; the sign
 would enter the standard repertoire if trade in the product continued, and would
 never recur if the transaction was a one-off or the product was discontinued.
-Singleton stands (representing commercial entities) could likewise generate signs
-used in isolated transactions.  This is a hypothesis consistent with the data, not
+Singleton stands (representing unique commercial entities) could likewise generate
+signs used in isolated transactions.  This is a hypothesis consistent with the data, not
 a demonstration, but it accounts for the long tail of rare signs without assuming
 incomplete transmission of unknown words.
 
@@ -2393,19 +2801,29 @@ inscription---were rarely manufactured separately, yet decipherment studies
 usually treat the script alone and glyptic studies the iconography alone. Across
 more than 3,700 seals the same package recurs, which suggests a unified
 institutional technology: the animal supports authentication through visual
-recognition, the stand identifies the commercial entity (guild, warehouse or
+recognition, the stand identifies the commercial entity (guild, or
 merchant house), and the script supplies operational metadata for goods in
 motion. The package is characteristic of periods 3A and 3B, the height of
 standardization and inter-regional exchange. In period 3C script-only tablets
 appear, but they are scarce and occur mainly in workshop areas, suggesting
 internal production documentation and not authentication tokens for exchange
-between parties. The framework can thus be evaluated without identifying
-individual signs: it must explain why Unicorn seals dominate, why inscriptions
-are short, why sealings are scarcer than seals, why weights are standardized over
-so wide an area, and why sign order is so regular. If the institutional model
-(AP2PBS coordinated through the ULC) explains these observations better than
-competing models, it gains credibility, and what individual signs denote becomes
-a secondary hypothesis requiring its own evidence.
+between parties. \citet{mukhopadhyay2023} notes that seals and tablets bear the
+same/similar script and have the same semantic scopes as seals and indicates they
+were used for fixed taxation/tithe and perhaps were license-stamps and fees.
+Furthermore, Mukhopadhyay argues that with the wide variety of goods and quantities transacted,
+numerical quantities could not have been encoded in the short script and instead fixed
+slabs of taxation and fees would be possible via limited set of numerical signs especially
+on the obverse side of the tablets. This aligns with our interpretation of it being the license
+and fees to be paid to the ULC for its services where tablets were used as claims and
+receipts during Phase 2 and 4.
+
+The framework can thus be evaluated without identifying individual signs: it must
+explain why Unicorn seals dominate, why inscriptions are short, why sealings are
+scarcer than seals, why weights are standardized over so wide an area, and why sign
+order is so regular as shown by Mukhopadhyay. If the institutional model (AP2PBS
+coordinated through the ULC) explains these observations better than competing
+models, it gains credibility, and what individual signs denote becomes a secondary
+hypothesis requiring its own evidence.
 
 \subsection{Etymology that traces its origins in Harappa}
 
@@ -2423,9 +2841,9 @@ The \textit{\'{S}re\d{n}i}---a term appearing in Sanskrit and Prakrit texts from
 Mauryan era onward, likely preserved from pre-Aryan language substrates of South 
 Asia---denotes both ``row'' or ``line'' and, by extension, ``merchant guild'' or 
 ``professional association.'' The Pillared Hall materializes this concept into 
-operational reality. Traders settled their obligations literally sitting in 
-rows---the \textit{\'{S}re\d{n}i} as both spatial arrangement and corporate body.
-Even prior to Mature Harappan times, perhaps two row of sealings were tallied by
+operational reality. In our interpretation traders settled their obligations literally sitting
+in rows---the \textit{\'{S}re\d{n}i} as both spatial arrangement and corporate body.
+Even prior to Mature Harappan times, perhaps two rows of sealings were tallied by
 counterparties to net a barter settlement when they met for periodic reconciliation.
 
 The figure administering this ordered settlement was the \textit{\'{S}re\d{s}\d{t}hin}, 
@@ -2440,16 +2858,16 @@ This work is deeply indebted to the meticulous typological scholarship of
 Gregg M.~Jamison, whose doctoral dissertation \citep{jamison2017} provided the
 comprehensive data on unicorn seal stylistic variation that made this analysis
 possible. Jamison's painstaking cataloguing of 500 seals across eleven attributes
-and nineteen archaeological sites represents years of careful archaeological work.
-While we reinterpret his data through a different analytical lens, we wish to
-emphasize that the empirical foundation is entirely his. Any errors in
-interpretation are our own.
+and nineteen archaeological sites represents years of careful archaeological
+and painstaking image analysis work. While we reinterpret his data through a different
+analytical lens, we wish to emphasize that the empirical foundation is entirely his.
+Any errors in interpretation are our own.
 
 Statistical analysis, code development, and manuscript preparation were assisted by
 GitHub Copilot (Claude, Anthropic). Various AI chatbots were used including
-Claude for building the arguments and ChatGPT (adverserial reviews) and Gemini
+Claude for building the arguments and ChatGPT (adversarial reviews) and Gemini
 (cooperative review) for reviewing the paper draft. Gemini, Mistral Vibe and
-Deepseek were used for, for literature research and review of operational details
+Deepseek were used for literature research and review of operational details
 of AP2PBS.
 
 \section*{Data Availability}
@@ -2470,8 +2888,10 @@ The repository is organized in three layers:
         audit and verify claims in the manuscript.
 \end{itemize}
 
-All analyses are deterministic and reproducible in Python 3.8+ with
-\texttt{powerlaw} (v2.0.0).
+The 11-attribute analysis was reproduced with Python 3.7.7 and
+\texttt{powerlaw} 1.5 using the pinned dependencies and seed documented in
+the repository. Reproducibility of the other analyses depends on their
+individual random-seed settings and environments.
 
 \section{Conclusion}
 
@@ -2479,7 +2899,7 @@ This paper has argued that the Harappan Civilization is best understood as a mer
 commonwealth. It was a merchant commonwealth organized as a long distance barter trade
 network---unprecedented in human history and never fully replicated since.
 
-At its operational core lay the what we propose as periodic meetings, the USS,
+At its operational core lay the what we propose as HTCM, the USS,
 the AP2PBS (Asynchronous Peer-to-Peer Barter Settlement) protocol or something akin
 to it and the Unicorn Logistics Confederation (ULC)---a confederation of leading merchant
 guilds---provided the institutional framework. It guaranteed weight standardization,
@@ -2608,6 +3028,12 @@ Kenoyer, J. M. (2000).
 \newblock In J. Richards \& M. Van Buren (Eds.), {\em Order, legitimacy, and wealth in early states} (pp. 90--112).
 \newblock Cambridge University Press.
 
+\bibitem[Kenoyer(2004)]{kenoyer2004wheeled}
+Kenoyer, J. M. (2004).
+\newblock Wheeled vehicles of the {I}ndus {V}alley civilization of {P}akistan and {I}ndia.
+\newblock In M. Fansa \& S. Burmeister (Eds.), {\em Rad und {W}agen: {D}er {U}rsprung einer {I}nnovation. {W}agen im {V}orderen {O}rient und {E}uropa} (pp. 87--106).
+\newblock Verlag Philipp von Zabern.
+
 \bibitem[Kenoyer(2005)]{kenoyer2005indus}
 Kenoyer, J.~M. (2005).
 \newblock Indus Urbanism: {N}ew {P}erspectives on its {O}rigin and {C}haracter.
@@ -2624,6 +3050,11 @@ Marshall, J. (1931).
 \newblock {\em Mohenjo-Daro and the Indus Civilization: Being an official account of Archaeological Excavations at Mohenjo-daro carried out by the Government of India between the years 1922 and 1927}.
 \newblock Volume I: Text, Chapters I-XIX and Plates I-XIV.
 \newblock Arthur Probsthain, London.
+
+\bibitem[Meadow \& Kenoyer(2000)]{meadow2000tiny}
+Meadow, R.~H. \& Kenoyer, J.~M. (2000).
+\newblock The `{T}iny {S}teatite {S}eals' ({I}ncised {S}teatite {T}ablets) of {H}arappa: {S}ome {O}bservations on {T}heir {C}ontext and {D}ating.
+\newblock In M. Taddei \& G. De Marco (Eds.), {\em South Asian Archaeology 1997: Proceedings of the Fourteenth International Conference of the European Association of South Asian Archaeologists, Vol. 1} (pp. 321--340). Rome: Istituto Italiano per l'Africa e l'Oriente.
 
 \bibitem[Mukhopadhyay(2019)]{mukhopadhyay2019}
 Mukhopadhyay, B.A. (2019).

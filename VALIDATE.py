@@ -84,35 +84,54 @@ def check_python_environment():
     py_version = sys.version_info
     report.add(
         f"Python version ({py_version.major}.{py_version.minor}.{py_version.micro})",
-        py_version.major == 3 and py_version.minor >= 8,
-        "Python 3.8+ required"
+        py_version[:3] == (3, 7, 7),
+        "Reference environment: Python 3.7.7"
     )
     
     # Check imports
     try:
         import powerlaw
-        report.add(f"powerlaw module (v{powerlaw.__version__})", True)
+        report.add(f"powerlaw module (v{powerlaw.__version__})",
+                   powerlaw.__version__ == "1.5",
+                   "Reference version: 1.5")
     except ImportError:
-        report.add("powerlaw module", False, "Install: pip install powerlaw==2.0.0")
+        report.add("powerlaw module", False, "Install: pip install -r requirements.txt")
     
     try:
         import numpy
-        report.add(f"numpy module (v{numpy.__version__})", True)
+        report.add(f"numpy module (v{numpy.__version__})",
+                   numpy.__version__ == "1.21.6", "Reference version: 1.21.6")
     except ImportError:
         report.add("numpy module", False)
     
     try:
         import scipy
-        report.add(f"scipy module (v{scipy.__version__})", True)
+        report.add(f"scipy module (v{scipy.__version__})",
+                   scipy.__version__ == "1.7.3", "Reference version: 1.7.3")
     except ImportError:
         report.add("scipy module", False)
     
     try:
         import matplotlib
-        report.add(f"matplotlib module (v{matplotlib.__version__})", True)
+        report.add(f"matplotlib module (v{matplotlib.__version__})",
+                   matplotlib.__version__ == "3.5.3", "Reference version: 3.5.3")
     except ImportError:
         report.add("matplotlib module", False)
-    
+
+    try:
+        import pandas
+        report.add(f"pandas module (v{pandas.__version__})",
+                   pandas.__version__ == "1.3.5", "Reference version: 1.3.5")
+    except ImportError:
+        report.add("pandas module", False, "Install: pip install -r requirements.txt")
+
+    try:
+        import networkx
+        report.add(f"networkx module (v{networkx.__version__})",
+                   networkx.__version__ == "2.6.3", "Reference version: 2.6.3")
+    except ImportError:
+        report.add("networkx module", False, "Install: pip install -r requirements.txt")
+
     return report
 
 def check_data_files():

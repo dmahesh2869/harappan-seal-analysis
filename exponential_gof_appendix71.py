@@ -10,6 +10,8 @@ import powerlaw
 import numpy as np
 import warnings
 
+np.random.seed(25061946)
+
 # Parse sites_guild.txt to get actual per-type frequencies
 def parse_sites_guild(filename):
     """Extract stand type counts from sites_guild.txt (consolidated, n/a and blank excluded)"""

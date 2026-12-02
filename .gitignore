@@ -8,6 +8,7 @@ __pycache__/
 # Additional local Python environments
 .venv38/
 .venv_new/
+.venv312/
 
 # LaTeX build artifacts
 *.aux

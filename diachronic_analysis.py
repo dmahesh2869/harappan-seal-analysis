@@ -15,7 +15,7 @@ import powerlaw
 # Suppress scipy optimization warnings during bootstrap
 warnings.filterwarnings('ignore', category=Warning)
 
-RANDOM_SEED = 42
+RANDOM_SEED = 25061946
 
 
 def fit_period_powerlaw(frequencies):
@@ -311,7 +311,7 @@ def power_law_analysis_by_period(period_stand_counts, output_file):
         f.write("=" * 70 + "\n")
         f.write("DIACHRONIC POWER LAW ANALYSIS (Periods 3A, 3B, 3C)\n")
         f.write("=" * 70 + "\n\n")
-        f.write(f"Bootstrap random seed: {RANDOM_SEED}\n\n")
+        f.write(f"Bootstrap base seed: {RANDOM_SEED} (plus sorted period index)\n\n")
         
         for period_index, period in enumerate(sorted(period_stand_counts.keys())):
             stands = period_stand_counts[period]

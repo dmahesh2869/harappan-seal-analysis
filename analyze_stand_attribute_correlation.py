@@ -11,7 +11,7 @@ Methodology:
 2. For each attribute: Pairwise deletion (STAND + attribute only)
 3. Cramér's V with Bergsma-Wicher bias correction (handles sparse tables)
 4. Chi-square test (parametric p-value)
-5. Permutation test (5000 shuffles, non-parametric p-value)
+5. Permutation test (5000 shuffles, seed 25061946, non-parametric p-value)
 6. SIGNIFICANCE: Only if BOTH p < 0.005 (Bonferroni-adjusted)
 7. Expected frequency diagnostics: Report sparsity of contingency tables
 
@@ -29,6 +29,8 @@ import pandas as pd
 from scipy.stats import chi2_contingency
 import matplotlib.pyplot as plt
 from pathlib import Path
+
+RANDOM_SEED = 25061946
 
 # Fix encoding for Windows console
 if sys.stdout.encoding != 'utf-8':
@@ -577,9 +579,11 @@ ACTIONABLE CONCLUSIONS:
 
 
 def main():
+    np.random.seed(RANDOM_SEED)
     print("\n" + "="*100)
     print("STAND-ATTRIBUTE CORRELATION ANALYSIS (BERGSMA-WICHER BIAS-CORRECTED)")
     print("="*100)
+    print(f"Permutation random seed: {RANDOM_SEED}")
     print("""
 Research Question: Did merchants design seals as a validation system where 
 specific stand types constrain the variation in associated attributes?

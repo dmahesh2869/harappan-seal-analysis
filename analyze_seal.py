@@ -8,7 +8,7 @@ import powerlaw
 import numpy as np
 import matplotlib.pyplot as plt
 
-SEED = 28031969
+SEED = 25061946
 SKIP_LABELS = ('Total Seals', 'Seal Impressions')
 
 

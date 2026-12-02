@@ -1,6 +1,6 @@
 """
 Seal Attribute Power Law Analysis
-Complete analysis of all seal attributes (EYE, EAR, HEAD, HORN, NECK, HALTER, TAIL, LEG, HOOF, PIZZLE)
+Complete analysis of all seal attributes (EYE, EAR, HEAD, HORN, NECK, HALTER, TAIL, LEG, HOOF, PIZZLE, STAND)
 to test information hierarchy hypothesis: STAND as primary classifier, others as confirmatory features.
 
 Methodology:
@@ -10,6 +10,10 @@ Methodology:
 - Compare exponents across all attributes
 - Test hypothesis: STAND (shallow α) vs. others (steeper α) = information hierarchy
 
+Reproducibility:
+- Fixed random seeds (np.random.seed(25061946), random.seed(25061946))
+- Bootstrap results were reproduced with the versions in requirements.txt
+
 Output:
 - summary_table: CSV with all attributes, exponents, and statistics
 - attribute_power_laws.png: Multi-panel log-log plots for all attributes
@@ -18,8 +22,13 @@ Output:
 import powerlaw
 import pandas as pd
 import numpy as np
+import random
 import matplotlib.pyplot as plt
 from collections import Counter
+
+# Set random seeds for reproducibility
+np.random.seed(25061946)
+random.seed(25061946)
 
 # ============================================================================
 # 1. PARSE APPENDIX7.1.TXT AND EXTRACT ATTRIBUTES
@@ -194,6 +203,10 @@ def visualize_attribute_power_laws(results):
         ax.grid(True, which='both', ls=':', alpha=0.4)
         ax.legend(fontsize=9, loc='upper right')
     
+    # Hide any unused subplots (11 attributes, 12 subplots = 1 empty)
+    for idx in range(len(sorted_results), len(axes)):
+        axes[idx].set_visible(False)
+
     plt.tight_layout()
     plt.savefig('attribute_power_laws.png', dpi=300, bbox_inches='tight')
     print("[OK] Multi-attribute power law plots saved to: attribute_power_laws.png")

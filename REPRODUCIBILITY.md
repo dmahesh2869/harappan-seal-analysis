@@ -1,6 +1,6 @@
 # Reproducibility Guide
 
-This document provides step-by-step instructions to reproduce all analyses from the paper "Evidence for a Scale-Free Commercial Network in the Indus Valley Civilization: A Power Law Analysis of Harappan Seal Data."
+This document provides instructions for analyses from the paper "Evidence for a Scale-Free Commercial Network in the Indus Valley Civilization: A Power Law Analysis of Harappan Seal Data." The 11-attribute analysis has been repeated in the reference environment below; the other analyses have not been verified by that repeat.
 
 ## Important Note on Parameter Uncertainty (v2024)
 
@@ -12,20 +12,21 @@ In the constrained reconstruction analysis (Section 4.1.1), we generate 5000 ran
 
 ## Quick Start
 
-```bash
+```powershell
 # 1. Create virtual environment
-python -m venv .venv
+py -3.7 -m venv .venv
 
 # 2. Activate it (Windows PowerShell)
 .venv\Scripts\Activate.ps1
 
 # 3. Install dependencies
-pip install numpy scipy matplotlib powerlaw==2.0.0
+python -m pip install -r requirements.txt
 
-# 4. Run validation suite
-python VALIDATE.py
+# 4. Enable UTF-8 output on Windows and run the attribute analysis
+$env:PYTHONIOENCODING = "utf-8"
+python analyze_seal_attributes.py
 
-# 5. Run individual analyses
+# 5. Optionally run other individual analyses
 python analyze_guilds.py
 python analyze_appendix71.py
 python analyze_sites.py
@@ -36,8 +37,8 @@ python synthetic_guild.py
 
 ## System Requirements
 
-- **Python:** 3.8 or higher
-- **OS:** Windows, macOS, or Linux
+- **Reference Python:** 3.7.7 (end-of-life; use an isolated environment)
+- **Reference OS:** Windows; other platforms have not been checked for identical results
 - **Disk space:** ~50 MB (mostly PNG figures)
 - **RAM:** 2 GB minimum (4 GB recommended)
 - **Runtime:** ~10-15 minutes for all analyses (bootstrap tests are computationally intensive)
@@ -47,8 +48,8 @@ python synthetic_guild.py
 ### 1. Create Virtual Environment
 
 ```bash
-cd /path/to/power-law
-python -m venv .venv
+# From the repository directory on Windows:
+py -3.7 -m venv .venv
 ```
 
 ### 2. Activate Virtual Environment
@@ -63,7 +64,7 @@ python -m venv .venv
 .venv\Scripts\activate.bat
 ```
 
-**macOS/Linux:**
+**macOS/Linux (if Python 3.7.7 is installed):**
 ```bash
 source .venv/bin/activate
 ```
@@ -71,8 +72,7 @@ source .venv/bin/activate
 ### 3. Install Dependencies
 
 ```bash
-pip install --upgrade pip
-pip install numpy scipy matplotlib powerlaw==2.0.0
+python -m pip install -r requirements.txt
 ```
 
 ### 4. Verify Installation
@@ -86,10 +86,10 @@ python -c "import matplotlib; print(f'matplotlib version: {matplotlib.__version_
 
 Expected output:
 ```
-powerlaw version: 2.0.0
-numpy version: 1.24+ (any recent version)
-scipy version: 1.10+ (any recent version)
-matplotlib version: 3.5+ (any recent version)
+powerlaw version: 1.5
+numpy version: 1.21.6
+scipy version: 1.7.3
+matplotlib version: 3.5.3
 ```
 
 ## Running Validation Suite
@@ -105,19 +105,30 @@ The `VALIDATE.py` script checks:
 python VALIDATE.py
 ```
 
-**Expected output:**
-```
-✓ PASS: Python version (3.8+)
-✓ PASS: powerlaw module
-✓ PASS: Data file: guilds_valid.txt
-✓ PASS: Script: analyze_guilds.py
-✓ PASS: Figure: guilds.png
-✓ PASS: analyze_guilds.py completed (α=2.50, xmin=3.93, KS=0.066, p=0.57)
-...
-✓ ALL VALIDATION CHECKS PASSED - READY FOR SUBMISSION
-```
+The environment checks report whether Python and key dependencies match the
+reference versions. The full suite also checks legacy data files and other
+scripts; it is not a numerical verification of the 11-attribute table.
 
 ## Running Individual Analyses
+
+### Eleven Seal Attributes
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+python analyze_seal_attributes.py
+```
+
+The script uses seed 25061946 and 2,500 bootstrap draws per attribute.
+Two runs on Windows with Python 3.7.7 and the listed reference package versions
+produced the same results. It overwrites `attribute_analysis_summary.csv` and
+`attribute_power_laws.png` in the working directory. Eye has GoF p = 0.0392;
+the remaining attributes pass the script's p > 0.10 threshold.
+
+For each attribute, the bootstrap draws a full-size synthetic sample from the
+fitted power-law tail and refits it with the original \(x_{\min}\) held fixed.
+It does not resample observations below \(x_{\min}\) or reselect \(x_{\min}\)
+for each draw. These details matter when comparing its p-values with those
+from a full semiparametric bootstrap.
 
 ### Table 7.6: Constrained Guild Analysis
 
@@ -187,7 +198,7 @@ python analyze_appendix71.py
 - Exponent convergence with Table 7.6 (2.41 vs 2.36) validates robustness
 - Smaller tail sample means parameter estimate is preliminary
 - GoF p=0.71 independently confirms power law structure exists
-- Exponential ruled out (p<0.001 via separate GoF test)
+- Exponential GoF script reports p=0.0008 (2/2500)
 
 ### Site Distribution Analysis
 
@@ -226,10 +237,10 @@ python exponential_gof.py
 python exponential_gof_appendix71.py
 ```
 
-**Expected results:**
-- p-value < 0.001 (both datasets)
-- Interpretation: 0 or very few of 2500 synthetic exponential distributions pass GoF
-- Conclusion: Exponential is **definitively ruled out** independent of power law comparison
+**Appendix 7.1:** With seed 25061946, the script reports 139 types,
+413 seals, $x_{\min}=3$ and 46 tail observations. The exponential GoF
+statistics are $D=0.3478$ and $p=0.0008$ (2/2500). The power-law versus
+exponential likelihood-ratio comparison gives $R=1.4265$ and $p=0.5978$.
 
 ### Synthetic Reconstruction
 
@@ -313,7 +324,7 @@ exponential_gof.py ───────────────┘
 
 - **Method:** Maximum likelihood estimation (Clauset et al. 2009)
 - **Formula:** α = 1 + n / Σ(log(k/(xmin-0.5)))
-- **Implementation:** Alstott's powerlaw library v2.0.0
+- **Reference implementation:** Alstott's powerlaw library v1.5
 
 ### Goodness-of-Fit Testing
 
@@ -353,13 +364,13 @@ exponential_gof.py ───────────────┘
 ### Import Error: "No module named 'powerlaw'"
 
 ```bash
-pip install powerlaw==2.0.0
+python -m pip install -r requirements.txt
 ```
 
 ### Import Error: "No module named 'numpy'" (or scipy/matplotlib)
 
 ```bash
-pip install numpy scipy matplotlib
+python -m pip install -r requirements.txt
 ```
 
 ### Script runs very slowly
@@ -370,26 +381,24 @@ pip install numpy scipy matplotlib
 
 ### PNG figures not generated
 
-- Check that matplotlib is installed: `pip install matplotlib`
+- Check that matplotlib is installed: `python -m pip install -r requirements.txt`
 - Ensure write permissions in current directory
 - Try: `python -c "import matplotlib.pyplot as plt; plt.savefig('test.png'); print('OK')"`
 
 ### Results don't match expected ranges
 
-- Verify Python version: `python --version` (should be 3.8+)
-- Verify numpy random seed is set (it is in synthetic_guild.py)
-- Check that powerlaw==2.0.0 is installed, not a different version
-- Results may vary slightly (+/- 5%) due to bootstrap randomness, but should be close
+- Verify Python version: `python --version` (reference: 3.7.7)
+- Verify the random seed for the specific script; the attribute analysis uses 25061946.
+- Check the package versions against `requirements.txt`.
+- Results can vary with the seed, package versions, and platform.
 
 ## Reproducibility Notes
 
-- **Deterministic:** All analyses use fixed random seeds (`np.random.seed(42)`)
-- **Results should be bit-identical** across runs on same platform
-- **Slight variations** possible due to:
-  - Different OS (Linux/Windows/macOS)
-  - Different Python compiler optimizations
-  - Numerical precision differences between hardware
-- **Variance is expected to be <1%** for key parameters
+- The 11-attribute analysis gave identical results in two runs using the
+  reference Windows environment and seed 25061946.
+- Other analyses may use different seeds or no fixed seed; inspect the specific
+  script before assuming repeatability.
+- Different package versions, operating systems, or hardware can affect results.
 
 ## Scientific References
 
