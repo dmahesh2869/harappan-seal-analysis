@@ -29,6 +29,16 @@ from collections import defaultdict
 import warnings
 warnings.filterwarnings('ignore')
 
+try:
+    import geopandas as gpd
+except ImportError:
+    gpd = None
+
+try:
+    import folium
+except ImportError:
+    folium = None
+
 # ============================================================================
 # 1. PARSE SITES GUILD (CANONICAL CLEANED DATA)
 # ============================================================================
@@ -273,6 +283,7 @@ def visualize_geographical_network(df, site_to_stands, stand_to_sites):
     - Sites sized by seal count
     - Sites colored by stand diversity
     - Smart label positioning to avoid overlaps
+    - High-resolution country boundaries overlay (India-Pakistan map)
     - Slight nudging of overlapping sites for clarity
     """
     
@@ -300,6 +311,27 @@ def visualize_geographical_network(df, site_to_stands, stand_to_sites):
     # Plot background (approximate Indus Valley region)
     ax.set_xlim(66, 79)
     ax.set_ylim(21, 33)
+    
+    # Load and plot country boundaries if geopandas is available
+    if gpd is not None:
+        try:
+            # Try to load high-resolution 10m Natural Earth data
+            try:
+                world = gpd.read_file('shapefiles/ne_10m_admin_0_countries.shp')
+                countries_of_interest = ['India', 'Pakistan']
+                subset = world[world['ADMIN'].isin(countries_of_interest)]
+                print("  Loaded high-resolution (10m) country boundaries")
+            except:
+                # Fall back to built-in low-res data
+                world = gpd.read_file(gpd.datasets.get_path('naturalearth_lowres'))
+                countries_of_interest = ['India', 'Pakistan']
+                subset = world[world['name'].isin(countries_of_interest)]
+                print("  Loaded low-resolution country boundaries")
+            
+            subset.plot(ax=ax, alpha=0.12, edgecolor='#555555', linewidth=1.2, 
+                       color='#e8e8e8', zorder=1)
+        except Exception as e:
+            print(f"  Note: Could not load country boundaries")
     
     # Add grid
     ax.grid(True, alpha=0.3, linestyle='--', linewidth=0.5)
@@ -387,13 +419,14 @@ def visualize_geographical_network(df, site_to_stands, stand_to_sites):
     ax.set_xlabel('Longitude (E)', fontsize=12, fontweight='bold')
     ax.set_ylabel('Latitude (N)', fontsize=12, fontweight='bold')
     ax.set_title('Harappan Sites: Geographical Distribution\n' +
-                '(Node size ∝ seals; Color: stand diversity; s=seals, g=guilds; Positions adjusted for clarity)', 
+                '(Node size ∝ seals; Color: stand diversity; s=seals, g=guilds; Background: India-Pakistan map)', 
                 fontsize=13, fontweight='bold')
     
     plt.tight_layout()
     plt.savefig('geographical_network.png', dpi=150, bbox_inches='tight')
     print("[OK] Geographical network map saved to: geographical_network.png")
     plt.close()
+
 
 # ============================================================================
 # 7. VISUALIZATION 3: HUB STANDS (GUILDS WITH MULTI-SITE PRESENCE)
