@@ -328,7 +328,7 @@ def visualize_geographical_network(df, site_to_stands, stand_to_sites):
                 subset = world[world['name'].isin(countries_of_interest)]
                 print("  Loaded low-resolution country boundaries")
             
-            subset.plot(ax=ax, alpha=0.12, edgecolor='#555555', linewidth=1.2, 
+            subset.plot(ax=ax, alpha=0.12, edgecolor='#000000', linewidth=2.0, 
                        color='#e8e8e8', zorder=1)
         except Exception as e:
             print(f"  Note: Could not load country boundaries")
