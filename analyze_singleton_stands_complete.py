@@ -18,9 +18,22 @@ from matplotlib.patches import Patch
 import warnings
 warnings.filterwarnings('ignore')
 
-# ============================================================================
-# SITE COORDINATES (from bipartite_network_analysis.py)
-# ============================================================================
+try:
+    import geopandas as gpd
+except ImportError:
+    gpd = None
+
+try:
+    import folium
+    from folium import plugins
+except ImportError:
+    folium = None
+
+# For OSM tile fetching
+from PIL import Image
+from io import BytesIO
+import requests
+import math
 
 def get_site_coordinates():
     """
@@ -110,7 +123,7 @@ def save_singleton_table(df_singleton):
     output.columns = ['Seal', 'Site', 'Stand']
     
     output.to_csv('singleton_seal.txt', sep='\t', index=False)
-    print(f"\n[OUTPUT 1] ✓ singleton_seal.txt ({len(output)} rows)")
+    print(f"\n[OUTPUT 1] * singleton_seal.txt ({len(output)} rows)")
     return output
 
 # ============================================================================
@@ -120,7 +133,7 @@ def save_singleton_table(df_singleton):
 def visualize_singleton_geographic_distribution(df_singleton):
     """
     Create geographic map showing distribution of singleton stand types.
-    Each site gets a unique color. All singletons plotted as equal-sized points.
+    Uses Folium for OSM base layer + matplotlib overlay for data visualization.
     """
     
     coords = get_site_coordinates()
@@ -134,16 +147,91 @@ def visualize_singleton_geographic_distribution(df_singleton):
     # Define colors for each site
     colors = plt.cm.tab20(np.linspace(0, 1, max(len(unique_sites), 10)))
     site_color_map = {site: colors[i] for i, site in enumerate(unique_sites)}
+    color_hex_map = {site: '#{:06x}'.format(int(colors[i][0]*255)*256**2 + 
+                                            int(colors[i][1]*255)*256 + 
+                                            int(colors[i][2]*255))
+                    for i, site in enumerate(unique_sites)}
     
-    # Create figure
+    # Center of map
+    center_lat, center_lon = 26.5, 72.5
+    
+    # Create Folium map (excludes Kashmir by bounded view)
+    m = folium.Map(
+        location=[center_lat, center_lon],
+        zoom_start=8,
+        tiles='OpenStreetMap',
+        bounds=[[21, 66], [32.1, 79]]  # Exclude Kashmir
+    )
+    
+    # Add markers for each site
+    for site, (lat, lon) in coords.items():
+        if site in singleton_per_site:
+            count = singleton_per_site[site]
+            color = color_hex_map[site]
+            
+            # Add marker with popup
+            folium.CircleMarker(
+                location=[lat, lon],
+                radius=10,
+                popup=f'{site}<br>{count} singletons',
+                color=color,
+                fill=True,
+                fillColor=color,
+                fillOpacity=0.7,
+                weight=2,
+                opacity=0.8,
+                zindex_offset=10
+            ).add_to(m)
+            
+            # Add label
+            folium.Marker(
+                location=[lat, lon],
+                popup=site,
+                icon=folium.DivIcon(html=f'''
+                    <div style="font-size: 11pt; font-weight: bold; 
+                                background-color: white; padding: 2px 5px;
+                                border: 1px solid black; border-radius: 3px;">
+                        {site}
+                    </div>''')
+            ).add_to(m)
+    
+    # Save as HTML
+    temp_html = 'temp_map.html'
+    m.save(temp_html)
+    print(f"  Created temporary Folium map")
+    
+    # Now create matplotlib figure with OSM base using geopandas as fallback
     fig, ax = plt.subplots(figsize=(16, 14))
     
-    # Set geographic bounds (Indus Valley region)
-    ax.set_xlim(66, 79)
-    ax.set_ylim(21, 33)
+    min_lon, max_lon = 66, 79
+    min_lat, max_lat = 21, 32.1
+    
+    ax.set_xlim(min_lon, max_lon)
+    ax.set_ylim(min_lat, max_lat)
+    
+    # Fallback: Use geopandas boundaries - try high-res first, then low-res
+    if gpd is not None:
+        try:
+            # Try to load high-resolution 10m Natural Earth data
+            try:
+                world = gpd.read_file('shapefiles/ne_10m_admin_0_countries.shp')
+                countries_of_interest = ['India', 'Pakistan']
+                subset = world[world['ADMIN'].isin(countries_of_interest)]
+                print("  Loaded high-resolution (10m) country boundaries")
+            except:
+                # Fall back to built-in low-res data
+                world = gpd.read_file(gpd.datasets.get_path('naturalearth_lowres'))
+                countries_of_interest = ['India', 'Pakistan']
+                subset = world[world['name'].isin(countries_of_interest)]
+                print("  Loaded low-resolution country boundaries")
+            
+            subset.plot(ax=ax, alpha=0.12, edgecolor='#555555', linewidth=1.2, 
+                       color='#e8e8e8', zorder=1)
+        except Exception as e:
+            print(f"  Note: Could not load country boundaries")
     
     # Add grid
-    ax.grid(True, alpha=0.3, linestyle='--', linewidth=0.5, color='gray')
+    ax.grid(True, alpha=0.25, linestyle='--', linewidth=0.5, color='gray', zorder=0)
     
     # Plot all singleton points
     for idx, row in df_singleton.iterrows():
@@ -151,21 +239,18 @@ def visualize_singleton_geographic_distribution(df_singleton):
         if site in coords:
             lat, lon = coords[site]
             color = site_color_map[site]
-            # Plot as small circle, all equal size
-            ax.scatter(lon, lat, s=50, alpha=0.6, c=[color], 
-                      edgecolors='black', linewidth=0.5, zorder=2)
+            ax.scatter(lon, lat, s=50, alpha=0.7, c=[color], 
+                      edgecolors='black', linewidth=0.5, zorder=5)
     
     # Plot site locations as larger dots with labels
     for site, (lat, lon) in coords.items():
         if site in singleton_per_site:
-            # Larger circle for site marker
             ax.scatter(lon, lat, s=400, alpha=0.3, c=[site_color_map[site]], 
-                      edgecolors='black', linewidth=2.5, zorder=3, 
-                      marker='o', label=f'{site} ({singleton_per_site[site]})')
+                      edgecolors='black', linewidth=2.5, zorder=6, marker='o')
             
-            # Determine label position based on map quadrant
+            # Label positioning
             map_center_lon = 72.5
-            map_center_lat = 27.0
+            map_center_lat = 26.5
             
             dx, dy = 0.4, 0.4
             ha, va = 'left', 'bottom'
@@ -185,7 +270,7 @@ def visualize_singleton_geographic_distribution(df_singleton):
             
             ax.text(lon + dx, lat + dy, site, fontsize=11, fontweight='bold',
                    ha=ha, va=va, bbox=dict(boxstyle='round,pad=0.3', 
-                   facecolor='white', edgecolor='black', alpha=0.8))
+                   facecolor='white', edgecolor='black', alpha=0.9))
     
     # Legend
     legend_elements = [Patch(facecolor=site_color_map[site], edgecolor='black', 
@@ -202,15 +287,19 @@ def visualize_singleton_geographic_distribution(df_singleton):
                  fontsize=14, fontweight='bold', pad=20)
     
     # Add note
-    ax.text(0.5, -0.08, 'Small dots = individual singleton stands at their archaeological site location\n' +
-                       'Larger circles = site markers. Colors distinguish different sites.',
+    ax.text(0.5, -0.08, 'Small dots = individual singleton stands | Larger circles = site markers | Background: India-Pakistan map',
            transform=ax.transAxes, ha='center', fontsize=10, style='italic',
            bbox=dict(boxstyle='round', facecolor='lightyellow', alpha=0.8))
     
     plt.tight_layout()
     plt.savefig('geographic_distribution_of_singleton_stands.png', dpi=150, bbox_inches='tight')
-    print(f"[OUTPUT 2] ✓ geographic_distribution_of_singleton_stands.png")
+    print(f"[OUTPUT 2] * geographic_distribution_of_singleton_stands.png")
     plt.close()
+    
+    # Clean up temp files
+    import os
+    if os.path.exists(temp_html):
+        os.remove(temp_html)
     
     return singleton_per_site
 
@@ -250,18 +339,18 @@ def analyze_dispersion(df_singleton, df_full, singleton_per_site, stand_counts):
     
     print(f"\n[INTERPRETATION]")
     if concentration > 0.50:
-        print(f"  → Singletons are CONCENTRATED (>50% at one site)")
-        print(f"  → Innovation concentrated at major hubs (power-center model)")
+        print(f"  > Singletons are CONCENTRATED (>50% at one site)")
+        print(f"  > Innovation concentrated at major hubs (power-center model)")
     elif concentration > 0.30:
-        print(f"  → Singletons are MODERATELY CONCENTRATED (30-50%)")
-        print(f"  → Mixed innovation: some concentration, some dispersion")
+        print(f"  > Singletons are MODERATELY CONCENTRATED (30-50%)")
+        print(f"  > Mixed innovation: some concentration, some dispersion")
     else:
-        print(f"  → Singletons are DISPERSED (<30% at top site)")
-        print(f"  → Innovation spread across multiple sites (distributed model)")
+        print(f"  > Singletons are DISPERSED (<30% at top site)")
+        print(f"  > Innovation spread across multiple sites (distributed model)")
     
     if top2_concentration > 0.80:
-        print(f"  → Top 2 sites account for >80% of singletons")
-        print(f"  → Suggests independent development at major trading hubs")
+        print(f"  > Top 2 sites account for >80% of singletons")
+        print(f"  > Suggests independent development at major trading hubs")
     
     print("\n" + "="*80)
 

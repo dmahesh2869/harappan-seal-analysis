@@ -16,3 +16,9 @@ python-dateutil==2.9.0.post0
 pytz==2025.2
 six==1.17.0
 typing-extensions==4.7.1
+
+# Geographic visualization and mapping (added for singleton stand analysis)
+# Used to overlay high-resolution country boundaries on archaeological site maps
+geopandas==0.10.2
+folium==0.16.0
+requests>=2.25.0
