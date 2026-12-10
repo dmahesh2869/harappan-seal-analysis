@@ -1,3 +1,6 @@
+# IDE and editor configurations
+.vscode/
+
 # Ignore the virtual environment
 .venv/
 
