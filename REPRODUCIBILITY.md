@@ -1,6 +1,6 @@
 # Reproducibility Guide
 
-This document provides instructions for analyses from the paper "Evidence for a Scale-Free Commercial Network in the Indus Valley Civilization: A Power Law Analysis of Harappan Seal Data." The 11-attribute analysis has been repeated in the reference environment below; the other analyses have not been verified by that repeat.
+This document provides instructions for analyses from the paper "Asynchronous Barter, Periodic Reconciliation: Evidence for a Scale-Free Commercial Network in the Indus Valley Civilization: A Power Law Analysis of Harappan Seal Data." The 11-attribute analysis has been repeated in the reference environment below; the other analyses have not been verified by that repeat.
 
 ## Important Note on Parameter Uncertainty (v2024)
 
@@ -414,7 +414,7 @@ If you use this analysis or code in your research, please cite:
 
 ```bibtex
 @article{mahesh2026harappan,
-  title={Evidence for a Scale-Free Commercial Network in the Indus Valley Civilization},
+  title={Asynchronous Barter, Periodic Reconciliation: Evidence for a Scale-Free Commercial Network in the Indus Valley Civilization},
   author={Mahesh, T C},
   year={2026},
   journal={arXiv preprint},
